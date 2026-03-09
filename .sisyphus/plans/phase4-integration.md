@@ -10,7 +10,7 @@
 - [x] 전역 에러 바운더리 — Next.js error.tsx + 에이전트 실패 폴백 UI
 - [x] 에이전트 스냅샷 테스트 — 고정 입력 → 출력 형식 검증 (Vitest)
 - [x] E2E 테스트 — Playwright 전체 흐름 (생성 → 내보내기)
-- [ ] 배포 셋업 — Vercel (web) + Railway/Fly.io (api) 설정 파일
+- [x] 배포 셋업 — Vercel (web) + Railway/Fly.io (api) 설정 파일
 
 ---
 
