@@ -4,6 +4,7 @@ import { logger } from 'hono/logger';
 import { prettyJSON } from 'hono/pretty-json';
 import { auth } from './auth.js';
 import { env } from './env.js';
+import { agentsRouter } from './routes/agents.js';
 import { brainstormRouter } from './routes/brainstorm.js';
 import { exportRouter } from './routes/export.js';
 import { healthRouter } from './routes/health.js';
@@ -30,6 +31,7 @@ export function createApp() {
   app.on(['POST', 'GET'], '/api/auth/**', (c) => auth.handler(c.req.raw));
 
   app.route('/health', healthRouter);
+  app.route('/api/projects', agentsRouter);
   app.route('/api/projects', projectsRouter);
   app.route('/api/projects', brainstormRouter);
   app.route('/api/projects', exportRouter);

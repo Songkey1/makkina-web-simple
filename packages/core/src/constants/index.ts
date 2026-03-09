@@ -17,8 +17,8 @@ export const AGENT_TYPES = {
 } as const;
 
 export const AI_MODELS = {
-  CLAUDE_SONNET: 'anthropic/claude-sonnet-4-6',
-  CLAUDE_HAIKU: 'anthropic/claude-haiku-4-5',
-  GPT: 'openai/gpt-5.4',
-  GEMINI: 'google/gemini-3.1-pro',
+  CLAUDE_SONNET: 'claude-sonnet-4-6',
+  CLAUDE_HAIKU: 'claude-haiku-4-5',
+  GPT: 'gpt-4o',
+  GEMINI: 'gemini-1.5-pro',
 } as const;
