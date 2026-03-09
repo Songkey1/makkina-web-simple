@@ -4,6 +4,7 @@ dockerfilePath = "apps/api/Dockerfile"
 
 [deploy]
 startCommand = "bun run start"
+releaseCommand = "bun run db:migrate"
 healthcheckPath = "/health"
 healthcheckTimeout = 30
 restartPolicyType = "ON_FAILURE"

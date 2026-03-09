@@ -21,7 +21,7 @@ export function createApp() {
   app.use(
     '/api/*',
     cors({
-      origin: env.NODE_ENV === 'production' ? ['https://servicegod.io'] : ['http://localhost:3000'],
+      origin: [env.WEB_URL],
       allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
       allowHeaders: ['Content-Type', 'Authorization'],
       credentials: true,
