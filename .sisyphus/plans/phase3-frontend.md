@@ -29,7 +29,7 @@
 - [x] 마케팅 페이지 — CopyPreview + AssetTypeSelector + RegenerateButton (`src/app/project/[id]/marketing/page.tsx`)
 - [x] 가격 설계 페이지 — TierCard + TierBuilder + AI 생성 버튼 (`src/app/project/[id]/pricing/page.tsx`)
 - [x] 내보내기 페이지 — DocumentPreview + FormatSelector + DownloadButton (`src/app/project/[id]/export/page.tsx`)
-- [ ] 전체 typecheck + lint + 커밋
+- [x] 전체 typecheck + lint + 커밋
 
 ---
 

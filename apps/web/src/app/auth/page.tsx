@@ -10,6 +10,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { cn } from '@/components/ui/utils';
 import { Zap } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -27,6 +28,33 @@ export default function AuthPage() {
           <div className="mx-auto flex items-center gap-2 text-lg font-semibold">
             <Zap className="h-5 w-5 text-yellow-400" />
             <span>서비스갓</span>
+          </div>
+          {/* 탭 리스트 */}
+          <div className="flex rounded-lg border bg-muted p-1">
+            <button
+              type="button"
+              onClick={() => setTab('login')}
+              className={cn(
+                'flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
+                tab === 'login'
+                  ? 'bg-background text-foreground shadow-sm'
+                  : 'text-muted-foreground hover:text-foreground',
+              )}
+            >
+              로그인
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab('signup')}
+              className={cn(
+                'flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
+                tab === 'signup'
+                  ? 'bg-background text-foreground shadow-sm'
+                  : 'text-muted-foreground hover:text-foreground',
+              )}
+            >
+              회원가입
+            </button>
           </div>
           <div className="space-y-1 text-center">
             <CardTitle>{tab === 'login' ? '로그인' : '회원가입'}</CardTitle>
@@ -48,17 +76,9 @@ export default function AuthPage() {
             <Input required placeholder="이메일" type="email" />
             <Input required minLength={8} placeholder="비밀번호" type="password" />
           </CardContent>
-          <CardFooter className="flex-col gap-3">
+          <CardFooter>
             <Button className="w-full" type="submit">
               {tab === 'login' ? '로그인' : '회원가입'}
-            </Button>
-            <Button
-              className="w-full"
-              onClick={() => setTab(tab === 'login' ? 'signup' : 'login')}
-              type="button"
-              variant="ghost"
-            >
-              {tab === 'login' ? '계정이 없으신가요? 회원가입' : '이미 계정이 있으신가요? 로그인'}
             </Button>
           </CardFooter>
         </form>
