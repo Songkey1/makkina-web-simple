@@ -1,0 +1,126 @@
+import {
+  integer,
+  jsonb,
+  pgEnum,
+  pgTable,
+  text,
+  timestamp,
+  uuid,
+  varchar,
+} from 'drizzle-orm/pg-core';
+
+export const userPlanEnum = pgEnum('user_plan', ['free', 'pro']);
+export const projectStatusEnum = pgEnum('project_status', [
+  'draft',
+  'brainstorm',
+  'product',
+  'marketing',
+  'pricing',
+  'export',
+  'complete',
+]);
+export const entryCategoryEnum = pgEnum('entry_category', [
+  'idea',
+  'target',
+  'problem',
+  'differentiator',
+  'risk',
+  'question',
+]);
+export const assetTypeEnum = pgEnum('asset_type', ['naming', 'onepager', 'landing', 'sns']);
+export const pricingModelEnum = pgEnum('pricing_model', ['subscription', 'peruse', 'freemium']);
+export const exportFormatEnum = pgEnum('export_format', ['markdown', 'pdf']);
+
+export const users = pgTable('users', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  email: varchar('email', { length: 255 }).notNull().unique(),
+  name: varchar('name', { length: 100 }).notNull(),
+  avatarUrl: text('avatar_url'),
+  plan: userPlanEnum('plan').notNull().default('free'),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+});
+
+export const projects = pgTable('projects', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: uuid('user_id')
+    .notNull()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  title: varchar('title', { length: 100 }).notNull(),
+  description: text('description'),
+  status: projectStatusEnum('status').notNull().default('draft'),
+  currentPhase: varchar('current_phase', { length: 50 }).notNull().default('draft'),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+});
+
+export const brainstormEntries = pgTable('brainstorm_entries', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  projectId: uuid('project_id')
+    .notNull()
+    .references(() => projects.id, { onDelete: 'cascade' }),
+  rawText: text('raw_text').notNull(),
+  category: entryCategoryEnum('category').notNull(),
+  aiStructured: jsonb('ai_structured'),
+  order: integer('order').notNull().default(0),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+});
+
+export const productSpecs = pgTable('product_specs', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  projectId: uuid('project_id')
+    .notNull()
+    .unique()
+    .references(() => projects.id, { onDelete: 'cascade' }),
+  features: jsonb('features').notNull().default([]),
+  userStories: jsonb('user_stories').notNull().default([]),
+  mvpScope: text('mvp_scope').notNull().default(''),
+  priorityMatrix: jsonb('priority_matrix').notNull().default({}),
+  generatedBy: varchar('generated_by', { length: 100 }).notNull(),
+});
+
+export const marketingAssets = pgTable('marketing_assets', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  projectId: uuid('project_id')
+    .notNull()
+    .references(() => projects.id, { onDelete: 'cascade' }),
+  type: assetTypeEnum('type').notNull(),
+  content: text('content').notNull(),
+  tone: varchar('tone', { length: 100 }).notNull(),
+  generatedBy: varchar('generated_by', { length: 100 }).notNull(),
+  version: integer('version').notNull().default(1),
+});
+
+export const pricingPlans = pgTable('pricing_plans', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  projectId: uuid('project_id')
+    .notNull()
+    .unique()
+    .references(() => projects.id, { onDelete: 'cascade' }),
+  model: pricingModelEnum('model').notNull(),
+  tiers: jsonb('tiers').notNull().default([]),
+  rationale: text('rationale').notNull().default(''),
+});
+
+export const exportDocuments = pgTable('export_documents', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  projectId: uuid('project_id')
+    .notNull()
+    .references(() => projects.id, { onDelete: 'cascade' }),
+  format: exportFormatEnum('format').notNull(),
+  sections: jsonb('sections').notNull().default([]),
+  generatedAt: timestamp('generated_at').notNull().defaultNow(),
+});
+
+export const agentExecutions = pgTable('agent_executions', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  projectId: uuid('project_id')
+    .notNull()
+    .references(() => projects.id, { onDelete: 'cascade' }),
+  agentType: varchar('agent_type', { length: 100 }).notNull(),
+  model: varchar('model', { length: 100 }).notNull(),
+  input: jsonb('input').notNull(),
+  output: jsonb('output').notNull(),
+  tokenUsage: jsonb('token_usage').notNull(),
+  durationMs: integer('duration_ms').notNull(),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+});

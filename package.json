@@ -1,0 +1,23 @@
+{
+  "name": "service-god-platform",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "concurrently \"bun run --filter @service-god/api dev\" \"bun run --filter @service-god/web dev\"",
+    "build": "bun run --filter '*' build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "typecheck": "tsc -b && bun run --filter @service-god/web typecheck",
+    "db:push": "bun run --filter @service-god/api db:push",
+    "db:migrate": "bun run --filter @service-god/api db:migrate",
+    "db:studio": "bun run --filter @service-god/api db:studio"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  }
+}

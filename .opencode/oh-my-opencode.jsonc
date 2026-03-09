@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/dev/assets/oh-my-opencode.schema.json",
+  "agents": {
+    "oracle": { "model": "openai/gpt-5.4", "variant": "high" }
+  },
+  "categories": {
+    "quick": { "model": "anthropic/claude-haiku-4-5" },
+    "unspecified-low": { "model": "anthropic/claude-sonnet-4-6" },
+    "unspecified-high": { "model": "openai/gpt-5.4", "variant": "high" },
+    "writing": { "model": "google/gemini-3-flash" },
+    "visual-engineering": {
+      "model": "google/gemini-3.1-pro",
+      "variant": "high"
+    }
+  },
+  "runtime_fallback": true
+}

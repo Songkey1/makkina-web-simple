@@ -1,0 +1,16 @@
+import { z } from 'zod';
+
+const EnvSchema = z.object({
+  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+  DATABASE_URL: z.string().url(),
+  BETTER_AUTH_SECRET: z.string().min(32),
+  BETTER_AUTH_URL: z.string().url(),
+  API_PORT: z.coerce.number().default(3001),
+  API_HOST: z.string().default('0.0.0.0'),
+  ANTHROPIC_API_KEY: z.string().min(1),
+  OPENAI_API_KEY: z.string().min(1),
+  GOOGLE_GENERATIVE_AI_API_KEY: z.string().min(1),
+});
+
+export const env = EnvSchema.parse(process.env);
+export type Env = z.infer<typeof EnvSchema>;

@@ -1,0 +1,22 @@
+{
+  "name": "@service-god/agents",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "ai": "^4.1.0",
+    "@anthropic-ai/sdk": "^0.37.0",
+    "@ai-sdk/anthropic": "^1.1.0",
+    "@ai-sdk/openai": "^1.1.0",
+    "@ai-sdk/google": "^1.1.0",
+    "@service-god/core": "workspace:*"
+  }
+}
