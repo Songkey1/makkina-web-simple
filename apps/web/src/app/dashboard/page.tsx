@@ -157,6 +157,20 @@ function CreateProjectDialog({ onCreated }: { onCreated: (project: Project) => v
   );
 }
 
+function EmptyState({ onCreated }: { onCreated: (project: Project) => void }) {
+  return (
+    <Card className="border-dashed">
+      <CardHeader>
+        <CardTitle>아직 프로젝트가 없습니다</CardTitle>
+        <CardDescription>새 프로젝트를 만들어 첫 브레인스토밍을 시작해보세요.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <CreateProjectDialog onCreated={onCreated} />
+      </CardContent>
+    </Card>
+  );
+}
+
 export default function DashboardPage() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -194,17 +208,7 @@ export default function DashboardPage() {
       ) : null}
 
       {!isLoading && projects.length === 0 ? (
-        <Card className="border-dashed">
-          <CardHeader>
-            <CardTitle>아직 프로젝트가 없습니다</CardTitle>
-            <CardDescription>새 프로젝트를 만들어 첫 브레인스토밍을 시작해보세요.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <CreateProjectDialog
-              onCreated={(project) => setProjects((prev) => [project, ...prev])}
-            />
-          </CardContent>
-        </Card>
+        <EmptyState onCreated={(project) => setProjects((prev) => [project, ...prev])} />
       ) : null}
 
       {!isLoading && projects.length > 0 ? (
