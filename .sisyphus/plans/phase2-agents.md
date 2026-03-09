@@ -32,7 +32,7 @@
   - `POST /api/projects/:id/marketing/generate` — MarketingAgent 실행
   - `POST /api/projects/:id/pricing/generate` — PricingAgent 실행
 - [x] AgentExecution DB 로깅 (모든 에이전트 실행 후 `agent_executions` 테이블에 저장)
-- [ ] 전체 typecheck + lint + 커밋
+- [x] 전체 typecheck + lint + 커밋
 
 ---
 
