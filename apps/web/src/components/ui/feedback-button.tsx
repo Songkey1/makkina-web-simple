@@ -1,0 +1,89 @@
+'use client';
+
+import { CheckCircle, MessageSquare } from 'lucide-react';
+import { useEffect, useState } from 'react';
+
+import { Button } from '@/components/ui/button';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import { Textarea } from '@/components/ui/textarea';
+
+export function FeedbackButton() {
+  const [open, setOpen] = useState(false);
+  const [feedback, setFeedback] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (!submitted) {
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      setOpen(false);
+      setFeedback('');
+      setSubmitted(false);
+    }, 2000);
+
+    return () => window.clearTimeout(timer);
+  }, [submitted]);
+
+  const handleOpenChange = (nextOpen: boolean) => {
+    setOpen(nextOpen);
+
+    if (!nextOpen) {
+      setFeedback('');
+      setSubmitted(false);
+    }
+  };
+
+  const handleSubmit = () => {
+    setSubmitted(true);
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={handleOpenChange}>
+      <DialogTrigger asChild>
+        <Button className="fixed bottom-6 right-6 z-50 rounded-full shadow-lg" variant="default">
+          <MessageSquare className="h-4 w-4" />
+          피드백
+        </Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>피드백 보내기</DialogTitle>
+          <DialogDescription>
+            서비스갓을 더 좋게 만들 수 있도록 의견을 보내주세요.
+          </DialogDescription>
+        </DialogHeader>
+
+        {submitted ? (
+          <div className="flex items-center gap-3 rounded-lg bg-muted/50 px-4 py-6 text-sm font-medium">
+            <CheckCircle className="h-5 w-5 text-primary" />
+            감사합니다! 소중한 의견을 받았습니다.
+          </div>
+        ) : (
+          <>
+            <Textarea
+              placeholder="어떤 점이 불편하셨나요? 어떤 기능이 있으면 좋겠나요?"
+              rows={4}
+              value={feedback}
+              onChange={(event) => setFeedback(event.target.value)}
+            />
+            <DialogFooter>
+              <Button disabled={feedback.trim() === ''} onClick={handleSubmit}>
+                보내기
+              </Button>
+            </DialogFooter>
+          </>
+        )}
+      </DialogContent>
+    </Dialog>
+  );
+}
