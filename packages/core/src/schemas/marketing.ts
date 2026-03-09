@@ -12,7 +12,13 @@ export const MarketingAssetSchema = z.object({
   version: z.number().int().nonnegative(),
 });
 
-export const CreateMarketingAssetSchema = MarketingAssetSchema.omit({ id: true });
+export const CreateMarketingAssetSchema = z.object({
+  type: AssetTypeSchema,
+  content: z.string().min(1),
+  tone: z.string().min(1),
+  generatedBy: z.string().min(1),
+  version: z.number().int().positive().default(1),
+});
 
 export type MarketingAsset = z.infer<typeof MarketingAssetSchema>;
 export type AssetType = z.infer<typeof AssetTypeSchema>;

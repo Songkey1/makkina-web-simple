@@ -1,6 +1,12 @@
 export * from './schemas/user';
 export * from './schemas/project';
-export * from './schemas/brainstorm';
+export {
+  BrainstormEntrySchema,
+  CreateBrainstormEntrySchema,
+  EntryCategorySchema,
+  UpdateBrainstormEntrySchema,
+} from './schemas/brainstorm';
+export type { BrainstormEntry, EntryCategory } from './schemas/brainstorm';
 export * from './schemas/product';
 export * from './schemas/marketing';
 export * from './schemas/pricing';

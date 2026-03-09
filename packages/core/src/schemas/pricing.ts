@@ -17,7 +17,11 @@ export const PricingPlanSchema = z.object({
   rationale: z.string(),
 });
 
-export const CreatePricingPlanSchema = PricingPlanSchema.omit({ id: true });
+export const CreatePricingPlanSchema = z.object({
+  model: PricingModelSchema,
+  tiers: z.array(TierSchema).default([]),
+  rationale: z.string().default(''),
+});
 
 export type PricingPlan = z.infer<typeof PricingPlanSchema>;
 export type Tier = z.infer<typeof TierSchema>;

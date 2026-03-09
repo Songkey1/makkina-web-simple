@@ -26,5 +26,11 @@ export const CreateBrainstormEntrySchema = BrainstormEntrySchema.pick({
   order: true,
 });
 
+export const UpdateBrainstormEntrySchema = BrainstormEntrySchema.pick({
+  rawText: true,
+  category: true,
+  order: true,
+}).partial();
+
 export type BrainstormEntry = z.infer<typeof BrainstormEntrySchema>;
 export type EntryCategory = z.infer<typeof EntryCategorySchema>;

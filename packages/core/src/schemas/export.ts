@@ -10,4 +10,9 @@ export const ExportDocumentSchema = z.object({
   generatedAt: z.coerce.date(),
 });
 
+export const CreateExportDocumentSchema = z.object({
+  format: ExportFormatSchema,
+  sections: z.array(z.string()).default([]),
+});
+
 export type ExportDocument = z.infer<typeof ExportDocumentSchema>;
