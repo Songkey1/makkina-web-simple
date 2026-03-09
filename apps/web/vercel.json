@@ -1,0 +1,6 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "cd ../.. && bun run build --filter @service-god/web",
+  "installCommand": "bun install",
+  "outputDirectory": ".next"
+}
