@@ -87,7 +87,7 @@ export default function MarketingPage() {
     setError(null);
 
     try {
-      const response = await apiClient.post<MarketingResult>(
+      const response = await apiClient.post<{ success: boolean; data: MarketingResult }>(
         `/api/projects/${projectId}/marketing/generate`,
         {
           productSummary,
@@ -99,28 +99,28 @@ export default function MarketingPage() {
       const createdAssets = await Promise.all([
         apiClient.post<MarketingAsset>(`/api/projects/${projectId}/marketing`, {
           type: 'onepager',
-          content: response.strategy.positioning,
+          content: response.data.strategy.positioning,
           tone: 'strategic',
           generatedBy: 'ai',
           version,
         }),
         apiClient.post<MarketingAsset>(`/api/projects/${projectId}/marketing`, {
           type: 'landing',
-          content: response.strategy.keyMessages.join('\n'),
+          content: response.data.strategy.keyMessages.join('\n'),
           tone: 'conversion',
           generatedBy: 'ai',
           version,
         }),
         apiClient.post<MarketingAsset>(`/api/projects/${projectId}/marketing`, {
           type: 'naming',
-          content: response.strategy.channelIdeas.join('\n'),
+          content: response.data.strategy.channelIdeas.join('\n'),
           tone: 'distribution',
           generatedBy: 'ai',
           version,
         }),
         apiClient.post<MarketingAsset>(`/api/projects/${projectId}/marketing`, {
           type: 'sns',
-          content: response.strategy.launchHooks.join('\n'),
+          content: response.data.strategy.launchHooks.join('\n'),
           tone: 'launch',
           generatedBy: 'ai',
           version,
@@ -128,7 +128,7 @@ export default function MarketingPage() {
       ]);
 
       setAssets((prev) => [...prev, ...createdAssets]);
-      setStrategy(response.strategy);
+      setStrategy(response.data.strategy);
     } catch (generateError) {
       setError(
         generateError instanceof Error ? generateError.message : '마케팅 전략 생성에 실패했습니다.',

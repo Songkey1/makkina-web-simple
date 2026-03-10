@@ -61,3 +61,9 @@
 - `export_documents`는 프로젝트당 여러 문서를 보관하므로 `POST /:id/export`에서 항상 새 레코드를 `insert(...).returning()`으로 생성하고 업서트를 쓰지 않는다
 - `GET /:id/export/:docId`는 `requireAuth`와 프로젝트 소유권 검증을 먼저 통과시킨 뒤 `exportDocuments.id`와 `exportDocuments.projectId`를 함께 조건에 넣어 교차 프로젝트 문서 접근을 막는다
 - 공유 스키마는 `CreateExportDocumentSchema`처럼 URL 파라미터를 제외한 입력만 받도록 두고, 라우트에서 `projectId`를 주입해 클라이언트가 소유 프로젝트를 위조하지 못하게 한다
+
+## [2026-03-10] Better Auth Drizzle adapter 스키마 연결 패턴
+
+- Better Auth Drizzle 어댑터는 Drizzle 인스턴스의 full schema에 의존하기보다 `drizzleAdapter(db, { provider: 'pg', schema: authSchema })`로 `user/session/account/verification` 모델을 명시적으로 전달해야 `model "user" was not found` 초기화 오류를 안정적으로 피할 수 있다.
+- 앱 도메인 테이블(`schema.ts`)과 인증 테이블(`auth-schema.ts`)을 분리해도, `db` 생성 시 `{ ...schema, ...authSchema }`로 합쳐 전달하면 기존 쿼리 타입 추론을 유지하면서 Better Auth 런타임 요구사항을 함께 만족시킬 수 있다.
+- `drizzle-kit push`가 별도 auth 스키마 파일을 반영하게 하려면 `apps/api/drizzle.config.ts`의 `schema` 설정을 단일 파일 경로가 아닌 배열(또는 glob)로 확장해야 실제 DB에 auth 테이블이 생성된다.

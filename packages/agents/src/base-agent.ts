@@ -30,8 +30,15 @@ export abstract class BaseAgent<TInput extends AgentInput = AgentInput, TOutput 
       temperature: this.config.temperature ?? 0.7,
     });
 
+    // Gemini 등 LLM이 JSON을 마크다운 코드블록으로 감싸서 반환하는 경우 제거
+    const rawText = result.text.trim();
+    const cleanText = rawText
+      .replace(/^```(?:json|JSON)?\s*\n?/, '')
+      .replace(/\n?```\s*$/, '')
+      .trim();
+
     return {
-      text: result.text,
+      text: cleanText,
       usage: {
         promptTokens: result.usage.promptTokens,
         completionTokens: result.usage.completionTokens,

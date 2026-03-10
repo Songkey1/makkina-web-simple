@@ -1,4 +1,4 @@
-import { anthropic } from '@ai-sdk/anthropic';
+import { google } from '@ai-sdk/google';
 import { AGENT_TYPES, AI_MODELS } from '@service-god/core';
 import { BaseAgent } from '../base-agent.js';
 import type { AgentInput, AgentOutput } from '../types.js';
@@ -26,7 +26,7 @@ export class ProductSpecAgent extends BaseAgent<ProductSpecInput, ProductSpecOut
 
   constructor() {
     super({
-      model: AI_MODELS.CLAUDE_SONNET,
+      model: AI_MODELS.GEMINI,
       systemPrompt: `You turn validated brainstorming notes into a concise MVP product specification.
 Identify the target users, the problem being solved, core features, and key assumptions.
 
@@ -75,7 +75,7 @@ ${
       Array.isArray(value) && value.every((item) => typeof item === 'string');
 
     try {
-      const model = anthropic(AI_MODELS.CLAUDE_SONNET);
+      const model = google(AI_MODELS.GEMINI);
       const result = await this.callLLM(userPrompt, model);
 
       let parsedData: ProductSpecOutput;

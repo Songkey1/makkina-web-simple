@@ -70,7 +70,7 @@ export default function SpecPage() {
     setError(null);
 
     try {
-      const response = await apiClient.post<SpecResult>(
+      const response = await apiClient.post<{ success: boolean; data: SpecResult }>(
         `/api/projects/${projectId}/spec/generate`,
         {
           projectName: project?.title ?? '서비스갓 프로젝트',
@@ -81,19 +81,19 @@ export default function SpecPage() {
         },
       );
 
-      setSpec(response.spec);
+      setSpec(response.data.spec);
 
       await apiClient.post<ProductSpec>(`/api/projects/${projectId}/spec`, {
-        features: response.spec.coreFeatures.map((feature) => ({ title: feature })),
-        userStories: response.spec.targetUsers.map((user, index) => ({
+        features: response.data.spec.coreFeatures.map((feature) => ({ title: feature })),
+        userStories: response.data.spec.targetUsers.map((user, index) => ({
           actor: user,
-          need: response.spec.coreProblems[index] ?? response.spec.coreProblems[0] ?? '',
+          need: response.data.spec.coreProblems[index] ?? response.data.spec.coreProblems[0] ?? '',
         })),
-        mvpScope: response.spec.summary,
+        mvpScope: response.data.spec.summary,
         priorityMatrix: {
-          targetUsers: response.spec.targetUsers,
-          coreProblems: response.spec.coreProblems,
-          assumptions: response.spec.assumptions,
+          targetUsers: response.data.spec.targetUsers,
+          coreProblems: response.data.spec.coreProblems,
+          assumptions: response.data.spec.assumptions,
         },
         generatedBy: 'ai',
       });

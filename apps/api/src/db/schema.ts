@@ -42,9 +42,7 @@ export const users = pgTable('users', {
 
 export const projects = pgTable('projects', {
   id: uuid('id').primaryKey().defaultRandom(),
-  userId: uuid('user_id')
-    .notNull()
-    .references(() => users.id, { onDelete: 'cascade' }),
+  userId: text('user_id').notNull(),
   title: varchar('title', { length: 100 }).notNull(),
   description: text('description'),
   status: projectStatusEnum('status').notNull().default('draft'),

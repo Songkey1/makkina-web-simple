@@ -11,15 +11,71 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/components/ui/utils';
-import { Zap } from 'lucide-react';
+import { Loader2, Zap } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { type ComponentProps, useState } from 'react';
 
 type AuthTab = 'login' | 'signup';
+type FormSubmitHandler = NonNullable<ComponentProps<'form'>['onSubmit']>;
+
+const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001';
+
+const LOGIN_ERROR_MESSAGE = '이메일 또는 비밀번호가 올바르지 않습니다.';
+const SIGNUP_ERROR_MESSAGE = '회원가입에 실패했습니다. 입력 정보를 확인해 주세요.';
+const SIGNUP_CONFLICT_ERROR_MESSAGE = '이미 사용 중인 이메일입니다.';
+const NETWORK_ERROR_MESSAGE = '네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.';
 
 export default function AuthPage() {
   const router = useRouter();
   const [tab, setTab] = useState<AuthTab>('login');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [name, setName] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  const handleTabChange = (nextTab: AuthTab) => {
+    setTab(nextTab);
+    setError('');
+  };
+
+  const handleSubmit: FormSubmitHandler = async (event) => {
+    event.preventDefault();
+    setError('');
+    setIsLoading(true);
+
+    const isSignup = tab === 'signup';
+    const endpoint = isSignup ? '/api/auth/sign-up/email' : '/api/auth/sign-in/email';
+    const fallbackError = isSignup ? SIGNUP_ERROR_MESSAGE : LOGIN_ERROR_MESSAGE;
+    const body = isSignup ? { email, password, name } : { email, password };
+
+    try {
+      const response = await fetch(`${API_BASE}${endpoint}`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(body),
+      });
+
+      if (!response.ok) {
+        if (isSignup && response.status === 409) {
+          setError(SIGNUP_CONFLICT_ERROR_MESSAGE);
+        } else {
+          setError(fallbackError);
+        }
+
+        return;
+      }
+
+      router.push('/dashboard');
+    } catch {
+      setError(NETWORK_ERROR_MESSAGE);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <main className="flex min-h-screen items-center justify-center px-4">
@@ -33,7 +89,8 @@ export default function AuthPage() {
           <div className="flex rounded-lg border bg-muted p-1">
             <button
               type="button"
-              onClick={() => setTab('login')}
+              onClick={() => handleTabChange('login')}
+              disabled={isLoading}
               className={cn(
                 'flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
                 tab === 'login'
@@ -45,7 +102,8 @@ export default function AuthPage() {
             </button>
             <button
               type="button"
-              onClick={() => setTab('signup')}
+              onClick={() => handleTabChange('signup')}
+              disabled={isLoading}
               className={cn(
                 'flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
                 tab === 'signup'
@@ -65,20 +123,49 @@ export default function AuthPage() {
             </CardDescription>
           </div>
         </CardHeader>
-        <form
-          onSubmit={(event) => {
-            event.preventDefault();
-            router.push('/dashboard');
-          }}
-        >
+        <form onSubmit={handleSubmit}>
           <CardContent className="space-y-4">
-            {tab === 'signup' ? <Input required placeholder="이름" type="text" /> : null}
-            <Input required placeholder="이메일" type="email" />
-            <Input required minLength={8} placeholder="비밀번호" type="password" />
+            {tab === 'signup' ? (
+              <Input
+                required
+                placeholder="이름"
+                type="text"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                disabled={isLoading}
+              />
+            ) : null}
+            <Input
+              required
+              placeholder="이메일"
+              type="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              disabled={isLoading}
+            />
+            <Input
+              required
+              minLength={8}
+              placeholder="비밀번호"
+              type="password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              disabled={isLoading}
+            />
+            {error ? <p className="text-center text-sm text-destructive">{error}</p> : null}
           </CardContent>
           <CardFooter>
-            <Button className="w-full" type="submit">
-              {tab === 'login' ? '로그인' : '회원가입'}
+            <Button className="w-full" type="submit" disabled={isLoading}>
+              {isLoading ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  처리 중...
+                </>
+              ) : tab === 'login' ? (
+                '로그인'
+              ) : (
+                '회원가입'
+              )}
             </Button>
           </CardFooter>
         </form>

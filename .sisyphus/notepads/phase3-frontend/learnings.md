@@ -36,3 +36,8 @@
 - 구현된 파일: apps/web/src/app/project/[id]/layout.tsx, apps/web/src/app/project/[id]/page.tsx, apps/web/src/app/project/[id]/brainstorm/page.tsx, apps/web/src/app/project/[id]/spec/page.tsx, apps/web/src/app/project/[id]/marketing/page.tsx, apps/web/src/app/project/[id]/pricing/page.tsx, apps/web/src/app/project/[id]/export/page.tsx, apps/web/src/app/project/[id]/wizard-data.ts
 - useParams 패턴: 클라이언트 페이지와 레이아웃에서 `useParams<{ id: string }>()`로 projectId를 읽고 Link href와 API 경로를 직접 조합
 - API 연동 패턴: 초기 `useEffect`에서 GET으로 기존 프로젝트 데이터를 로드하고, 생성 액션은 agent endpoint POST 후 CRUD endpoint에 저장해 다음 단계와 재방문 시 재사용
+
+## [2026-03-10] 인증 페이지 Better Auth 연동
+- `apps/web/src/app/auth/page.tsx`는 `apiClient` 대신 직접 `fetch`로 Better Auth endpoint를 호출하고 `credentials: 'include'`를 반드시 포함해야 세션 쿠키가 저장된다.
+- 로그인/회원가입 탭은 로컬 state(`email`, `password`, `name`, `isLoading`, `error`)로 제어하고, 탭 전환 시 에러를 즉시 초기화하는 패턴이 UX 상 안전하다.
+- 인증 실패 메시지는 서버 원문을 그대로 노출하지 않고 한국어 고정 문구로 매핑하면 UI 일관성이 유지된다.

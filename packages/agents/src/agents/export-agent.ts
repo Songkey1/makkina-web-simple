@@ -1,4 +1,4 @@
-import { anthropic } from '@ai-sdk/anthropic';
+import { google } from '@ai-sdk/google';
 import { AGENT_TYPES, AI_MODELS } from '@service-god/core';
 import { BaseAgent } from '../base-agent.js';
 import type { AgentInput, AgentOutput } from '../types.js';
@@ -40,7 +40,7 @@ export class ExportAgent extends BaseAgent<ExportInput, ExportOutput> {
 
   constructor() {
     super({
-      model: AI_MODELS.CLAUDE_HAIKU,
+      model: AI_MODELS.GEMINI,
       systemPrompt: `You format structured startup planning outputs into a polished export artifact.
 Preserve key details while adapting the content to the requested output format.
 
@@ -78,7 +78,7 @@ ${formatInstructions}
 }`;
 
     try {
-      const model = anthropic(AI_MODELS.CLAUDE_HAIKU);
+      const model = google(AI_MODELS.GEMINI);
       const result = await this.callLLM(userPrompt, model);
 
       let parsedData: ExportOutput;

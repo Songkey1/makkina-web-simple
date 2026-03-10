@@ -95,6 +95,7 @@ function CreateProjectDialog({ onCreated }: { onCreated: (project: Project) => v
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState('');
 
   const handleCreate = async () => {
     if (!title.trim()) {
@@ -114,6 +115,7 @@ function CreateProjectDialog({ onCreated }: { onCreated: (project: Project) => v
       setDescription('');
       router.push(`/project/${project.id}/brainstorm`);
     } catch {
+      setError('서버에 연결할 수 없습니다. 잠시 후 다시 시도해주세요.');
       setIsSubmitting(false);
       return;
     }
@@ -121,7 +123,15 @@ function CreateProjectDialog({ onCreated }: { onCreated: (project: Project) => v
   };
 
   return (
-    <Dialog onOpenChange={setOpen} open={open}>
+    <Dialog
+      onOpenChange={(newOpen) => {
+        setOpen(newOpen);
+        if (!newOpen) {
+          setError('');
+        }
+      }}
+      open={open}
+    >
       <DialogTrigger asChild>
         <Button>
           <Plus className="mr-1 h-4 w-4" />새 프로젝트
@@ -145,6 +155,7 @@ function CreateProjectDialog({ onCreated }: { onCreated: (project: Project) => v
             placeholder="설명 (선택)"
             value={description}
           />
+          {error ? <p className="text-sm text-destructive">{error}</p> : null}
         </div>
         <DialogFooter>
           <Button onClick={handleCreate} disabled={isSubmitting || !title.trim()}>

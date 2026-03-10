@@ -87,7 +87,7 @@ export default function PricingPage() {
     setError(null);
 
     try {
-      const response = await apiClient.post<PricingResult>(
+      const response = await apiClient.post<{ success: boolean; data: PricingResult }>(
         `/api/projects/${projectId}/pricing/generate`,
         {
           productSummary,
@@ -95,17 +95,17 @@ export default function PricingPage() {
         },
       );
 
-      setPricing(response.pricing);
+      setPricing(response.data.pricing);
 
       await apiClient.post<PricingPlan>(`/api/projects/${projectId}/pricing`, {
         model: 'subscription',
-        tiers: response.pricing.recommendedTiers.map((tier, index) => ({
+        tiers: response.data.pricing.recommendedTiers.map((tier, index) => ({
           name: tier.name,
           price: tier.monthlyPrice,
           features: tier.features,
           isPopular: index === 1,
         })),
-        rationale: response.pricing.rationale.join('\n'),
+        rationale: response.data.pricing.rationale.join('\n'),
       });
     } catch (generateError) {
       setError(

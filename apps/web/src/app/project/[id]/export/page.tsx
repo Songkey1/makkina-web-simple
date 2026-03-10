@@ -5,7 +5,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { apiClient } from '@/lib/api-client';
 import type {
   BrainstormEntry,
-  ExportDocument,
   MarketingAsset,
   PricingPlan,
   ProductSpec,
@@ -22,7 +21,6 @@ import {
   extractPricingResult,
   extractSpecResult,
   renderExportContent,
-  serializeExportSections,
 } from '../wizard-data';
 
 type ClientExportFormat = 'markdown' | 'json' | 'html';
@@ -115,26 +113,12 @@ export default function ExportPage() {
     setError(null);
 
     try {
-      const response = await apiClient.post<ExportDocument>(`/api/projects/${projectId}/export`, {
-        format: 'markdown',
-        sections: serializeExportSections(sections),
-      });
-
-      const normalizedSections = response.sections.map((section) => {
-        const [title, ...contentLines] = section.split('\n');
-        return {
-          title: title || '섹션',
-          content: contentLines.join('\n').trim(),
-        };
-      });
-
-      setGeneratedContent(
-        renderExportContent(
-          selectedFormat,
-          project?.title ?? '서비스갓 프로젝트',
-          normalizedSections,
-        ),
+      const content = renderExportContent(
+        selectedFormat,
+        project?.title ?? '서비스갓 프로젝트',
+        sections,
       );
+      setGeneratedContent(content);
       setIsCopied(false);
     } catch (generateError) {
       setError(
