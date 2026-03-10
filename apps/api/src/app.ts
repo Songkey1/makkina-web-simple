@@ -9,6 +9,7 @@ import { brainstormRouter } from './routes/brainstorm.js';
 import { exportRouter } from './routes/export.js';
 import { healthRouter } from './routes/health.js';
 import { marketingRouter } from './routes/marketing.js';
+import { planningRouter } from './routes/planning.js';
 import { pricingRouter } from './routes/pricing.js';
 import { projectsRouter } from './routes/projects.js';
 import { specRouter } from './routes/spec.js';
@@ -36,6 +37,7 @@ export function createApp() {
   app.route('/api/projects', brainstormRouter);
   app.route('/api/projects', exportRouter);
   app.route('/api/projects', marketingRouter);
+  app.route('/api/projects', planningRouter);
   app.route('/api/projects', pricingRouter);
   app.route('/api/projects', specRouter);
 

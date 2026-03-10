@@ -120,7 +120,7 @@ export default function PricingPage() {
     <section className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 py-8">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-sm font-medium text-muted-foreground">Step 4 of 5</p>
+          <p className="text-sm font-medium text-muted-foreground">Step 5 of 6</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight">가격 설계</h1>
           <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
             제품 가치와 타겟 시장을 기준으로 초반 SaaS 가격 구조를 제안합니다.

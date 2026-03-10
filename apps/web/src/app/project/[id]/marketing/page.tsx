@@ -142,7 +142,7 @@ export default function MarketingPage() {
     <section className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 py-8">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-sm font-medium text-muted-foreground">Step 3 of 5</p>
+          <p className="text-sm font-medium text-muted-foreground">Step 4 of 6</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight">마케팅 카피</h1>
           <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
             제품 정의를 바탕으로 포지셔닝, 핵심 메시지, 채널 아이디어를 한 번에 뽑아냅니다.
@@ -247,7 +247,7 @@ export default function MarketingPage() {
 
       <div className="flex items-center justify-between">
         <Button asChild variant="outline">
-          <Link href={`/project/${projectId}/spec`}>이전</Link>
+          <Link href={`/project/${projectId}/planning`}>이전</Link>
         </Button>
         <Button asChild>
           <Link href={`/project/${projectId}/pricing`}>다음 단계</Link>

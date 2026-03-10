@@ -8,9 +8,10 @@ import { usePathname } from 'next/navigation';
 const STEPS = [
   { label: '브레인스토밍', path: 'brainstorm', step: 1 },
   { label: '제품 정의', path: 'spec', step: 2 },
-  { label: '마케팅', path: 'marketing', step: 3 },
-  { label: '가격', path: 'pricing', step: 4 },
-  { label: '내보내기', path: 'export', step: 5 },
+  { label: '서비스 기획', path: 'planning', step: 3 },
+  { label: '마케팅', path: 'marketing', step: 4 },
+  { label: '가격', path: 'pricing', step: 5 },
+  { label: '내보내기', path: 'export', step: 6 },
 ];
 
 export function WizardNav({ projectId }: { projectId: string }) {

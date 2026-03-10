@@ -110,7 +110,7 @@ export default function SpecPage() {
     <section className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 py-8">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-sm font-medium text-muted-foreground">Step 2 of 5</p>
+          <p className="text-sm font-medium text-muted-foreground">Step 2 of 6</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight">제품 정의</h1>
           <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
             브레인스토밍을 MVP 수준의 제품 요약, 타겟 사용자, 핵심 기능으로 압축합니다.
@@ -217,7 +217,7 @@ export default function SpecPage() {
           <Link href={`/project/${projectId}/brainstorm`}>이전</Link>
         </Button>
         <Button asChild>
-          <Link href={`/project/${projectId}/marketing`}>다음 단계</Link>
+          <Link href={`/project/${projectId}/planning`}>다음 단계</Link>
         </Button>
       </div>
     </section>

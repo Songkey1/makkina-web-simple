@@ -122,3 +122,21 @@ export const agentExecutions = pgTable('agent_executions', {
   durationMs: integer('duration_ms').notNull(),
   createdAt: timestamp('created_at').notNull().defaultNow(),
 });
+
+export const planningPages = pgTable('planning_pages', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  projectId: uuid('project_id')
+    .notNull()
+    .references(() => projects.id, { onDelete: 'cascade' }),
+  name: varchar('name', { length: 100 }).notNull(),
+  path: varchar('path', { length: 100 }).notNull(),
+  purpose: text('purpose').notNull().default(''),
+  keyComponents: jsonb('key_components').notNull().default([]),
+  userFlows: jsonb('user_flows').notNull().default([]),
+  conceptNote: text('concept_note').notNull().default(''),
+  priority: varchar('priority', { length: 10 }).notNull().default('should'),
+  pageType: varchar('page_type', { length: 20 }).notNull().default('etc'),
+  order: integer('order').notNull().default(0),
+  generatedBy: varchar('generated_by', { length: 100 }).notNull().default(''),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+});

@@ -11,6 +11,7 @@ export const PROJECT_PHASES = [
 export const AGENT_TYPES = {
   BRAINSTORM: 'brainstorm-agent',
   PRODUCT_SPEC: 'product-spec-agent',
+  PLANNING: 'planning-agent',
   MARKETING: 'marketing-agent',
   PRICING: 'pricing-agent',
   EXPORT: 'export-agent',

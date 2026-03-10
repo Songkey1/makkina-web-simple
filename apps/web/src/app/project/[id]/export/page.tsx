@@ -162,7 +162,7 @@ export default function ExportPage() {
   return (
     <section className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 py-8">
       <div>
-        <p className="text-sm font-medium text-muted-foreground">Step 5 of 5</p>
+        <p className="text-sm font-medium text-muted-foreground">Step 6 of 6</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight">문서 내보내기</h1>
         <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
           지금까지 생성한 결과를 하나의 문서로 묶고 원하는 형식으로 복사하거나 다운로드합니다.
