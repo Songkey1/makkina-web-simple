@@ -46,9 +46,160 @@ const PAGE_TYPE_LABELS: Record<string, string> = {
   etc: '기타',
 };
 
+const COMP_COLORS = [
+  'bg-blue-100 text-blue-800 border-blue-200',
+  'bg-purple-100 text-purple-800 border-purple-200',
+  'bg-green-100 text-green-800 border-green-200',
+  'bg-amber-100 text-amber-800 border-amber-200',
+  'bg-rose-100 text-rose-800 border-rose-200',
+  'bg-teal-100 text-teal-800 border-teal-200',
+  'bg-indigo-100 text-indigo-800 border-indigo-200',
+  'bg-orange-100 text-orange-800 border-orange-200',
+];
+
 function toStringArray(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
   return value.filter((item): item is string => typeof item === 'string');
+}
+
+function WireframePreview({ pageType }: { pageType: string }) {
+  const common = { xmlns: 'http://www.w3.org/2000/svg' } as const;
+
+  const frames: Record<string, React.ReactElement> = {
+    landing: (
+      <svg viewBox="0 0 120 90" {...common} className="h-full w-full">
+        <title>Landing page wireframe</title>
+        <rect x="2" y="2" width="116" height="8" rx="2" fill="#e2e8f0" />
+        <rect x="2" y="13" width="116" height="28" rx="2" fill="#bfdbfe" />
+        <rect x="30" y="19" width="60" height="4" rx="1" fill="#93c5fd" />
+        <rect x="40" y="26" width="40" height="3" rx="1" fill="#93c5fd" />
+        <rect x="2" y="44" width="35" height="18" rx="2" fill="#f1f5f9" />
+        <rect x="41" y="44" width="35" height="18" rx="2" fill="#f1f5f9" />
+        <rect x="80" y="44" width="38" height="18" rx="2" fill="#f1f5f9" />
+        <rect x="40" y="66" width="40" height="8" rx="3" fill="#3b82f6" />
+        <rect x="2" y="78" width="116" height="7" rx="1" fill="#e2e8f0" />
+      </svg>
+    ),
+    dashboard: (
+      <svg viewBox="0 0 120 90" {...common} className="h-full w-full">
+        <title>Dashboard page wireframe</title>
+        <rect x="2" y="2" width="116" height="8" rx="2" fill="#e2e8f0" />
+        <rect x="2" y="13" width="28" height="73" rx="2" fill="#f1f5f9" />
+        <rect x="6" y="17" width="20" height="3" rx="1" fill="#cbd5e1" />
+        <rect x="6" y="23" width="20" height="3" rx="1" fill="#cbd5e1" />
+        <rect x="6" y="29" width="20" height="3" rx="1" fill="#cbd5e1" />
+        <rect x="6" y="35" width="20" height="3" rx="1" fill="#cbd5e1" />
+        <rect x="33" y="13" width="40" height="33" rx="2" fill="#f1f5f9" />
+        <rect x="76" y="13" width="42" height="33" rx="2" fill="#f1f5f9" />
+        <rect x="33" y="50" width="40" height="36" rx="2" fill="#f1f5f9" />
+        <rect x="76" y="50" width="42" height="36" rx="2" fill="#bfdbfe" />
+      </svg>
+    ),
+    list: (
+      <svg viewBox="0 0 120 90" {...common} className="h-full w-full">
+        <title>List page wireframe</title>
+        <rect x="2" y="2" width="116" height="8" rx="2" fill="#e2e8f0" />
+        <rect x="2" y="13" width="90" height="8" rx="2" fill="#f1f5f9" />
+        <rect x="95" y="13" width="23" height="8" rx="2" fill="#3b82f6" />
+        <rect x="2" y="25" width="116" height="12" rx="2" fill="#f1f5f9" />
+        <rect x="2" y="40" width="116" height="12" rx="2" fill="#f1f5f9" />
+        <rect x="2" y="55" width="116" height="12" rx="2" fill="#f1f5f9" />
+        <rect x="2" y="70" width="116" height="12" rx="2" fill="#f1f5f9" />
+      </svg>
+    ),
+    detail: (
+      <svg viewBox="0 0 120 90" {...common} className="h-full w-full">
+        <title>Detail page wireframe</title>
+        <rect x="2" y="2" width="116" height="8" rx="2" fill="#e2e8f0" />
+        <rect x="2" y="13" width="116" height="30" rx="2" fill="#bfdbfe" />
+        <rect x="2" y="47" width="80" height="4" rx="1" fill="#1e293b" />
+        <rect x="2" y="55" width="116" height="3" rx="1" fill="#e2e8f0" />
+        <rect x="2" y="61" width="116" height="3" rx="1" fill="#e2e8f0" />
+        <rect x="2" y="67" width="70" height="3" rx="1" fill="#e2e8f0" />
+        <rect x="2" y="76" width="50" height="9" rx="3" fill="#3b82f6" />
+        <rect x="55" y="76" width="40" height="9" rx="3" fill="#f1f5f9" />
+      </svg>
+    ),
+    form: (
+      <svg viewBox="0 0 120 90" {...common} className="h-full w-full">
+        <title>Form page wireframe</title>
+        <rect x="2" y="2" width="116" height="8" rx="2" fill="#e2e8f0" />
+        <rect
+          x="15"
+          y="13"
+          width="90"
+          height="72"
+          rx="3"
+          fill="#f8fafc"
+          stroke="#e2e8f0"
+          strokeWidth="1"
+        />
+        <rect x="30" y="18" width="50" height="4" rx="1" fill="#cbd5e1" />
+        <rect x="22" y="27" width="76" height="9" rx="2" fill="#e2e8f0" />
+        <rect x="22" y="40" width="76" height="9" rx="2" fill="#e2e8f0" />
+        <rect x="22" y="53" width="76" height="9" rx="2" fill="#e2e8f0" />
+        <rect x="22" y="67" width="76" height="11" rx="3" fill="#3b82f6" />
+      </svg>
+    ),
+    auth: (
+      <svg viewBox="0 0 120 90" {...common} className="h-full w-full">
+        <title>Authentication page wireframe</title>
+        <rect x="2" y="2" width="116" height="86" rx="2" fill="#f8fafc" />
+        <rect
+          x="20"
+          y="8"
+          width="80"
+          height="76"
+          rx="3"
+          fill="white"
+          stroke="#e2e8f0"
+          strokeWidth="1"
+        />
+        <circle cx="60" cy="24" r="8" fill="#bfdbfe" />
+        <rect x="28" y="37" width="64" height="9" rx="2" fill="#e2e8f0" />
+        <rect x="28" y="50" width="64" height="9" rx="2" fill="#e2e8f0" />
+        <rect x="28" y="64" width="64" height="11" rx="3" fill="#3b82f6" />
+      </svg>
+    ),
+    etc: (
+      <svg viewBox="0 0 120 90" {...common} className="h-full w-full">
+        <title>Generic page wireframe</title>
+        <rect x="2" y="2" width="116" height="8" rx="2" fill="#e2e8f0" />
+        <rect x="2" y="13" width="116" height="50" rx="2" fill="#f1f5f9" />
+        <rect x="10" y="20" width="80" height="4" rx="1" fill="#cbd5e1" />
+        <rect x="10" y="28" width="100" height="3" rx="1" fill="#e2e8f0" />
+        <rect x="10" y="34" width="90" height="3" rx="1" fill="#e2e8f0" />
+        <rect x="10" y="40" width="60" height="3" rx="1" fill="#e2e8f0" />
+        <rect x="2" y="67" width="116" height="18" rx="2" fill="#f1f5f9" />
+      </svg>
+    ),
+  };
+
+  return (
+    <div className="h-[72px] w-24 shrink-0 overflow-hidden rounded-md border border-slate-200 bg-white p-1">
+      {frames[pageType] ?? frames.etc}
+    </div>
+  );
+}
+
+function ComponentBlocks({ components }: { components: string[] }) {
+  if (components.length === 0) return null;
+
+  return (
+    <div>
+      <p className="mb-2 text-xs font-medium text-muted-foreground">핵심 컴포넌트</p>
+      <div className="flex flex-wrap gap-1.5">
+        {components.map((comp, idx) => (
+          <span
+            key={comp}
+            className={`inline-flex items-center rounded-md border px-2 py-1 text-xs font-medium ${COMP_COLORS[idx % COMP_COLORS.length]}`}
+          >
+            {comp}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 function PlanningPageCard({ page }: { page: PlanningPageData }) {
@@ -58,67 +209,69 @@ function PlanningPageCard({ page }: { page: PlanningPageData }) {
 
   return (
     <Card className="border-slate-200">
-      <CardHeader className="pb-3">
-        <div className="flex items-start justify-between gap-2">
-          <div className="flex-1">
-            <div className="flex items-center gap-2 flex-wrap">
-              <CardTitle className="text-base">{page.name}</CardTitle>
-              <span className="text-xs text-muted-foreground font-mono">{page.path}</span>
+      <CardHeader className="pb-2">
+        <div className="flex items-start gap-3">
+          <WireframePreview pageType={page.pageType} />
+          <div className="min-w-0 flex-1">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <CardTitle className="text-sm font-semibold">{page.name}</CardTitle>
+                  <span className="truncate font-mono text-xs text-muted-foreground">
+                    {page.path}
+                  </span>
+                </div>
+                <CardDescription className="mt-1 line-clamp-2 text-xs leading-5">
+                  {page.purpose}
+                </CardDescription>
+              </div>
+              <div className="flex shrink-0 flex-wrap items-center justify-end gap-1">
+                <span
+                  className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${PRIORITY_COLORS[page.priority] ?? 'bg-slate-100 text-slate-600'}`}
+                >
+                  {PRIORITY_LABELS[page.priority] ?? page.priority}
+                </span>
+                <span className="inline-flex items-center rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700">
+                  {PAGE_TYPE_LABELS[page.pageType] ?? page.pageType}
+                </span>
+              </div>
             </div>
-            <CardDescription className="mt-1">{page.purpose}</CardDescription>
-          </div>
-          <div className="flex items-center gap-1.5 shrink-0">
-            <span
-              className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${PRIORITY_COLORS[page.priority] ?? 'bg-slate-100 text-slate-600'}`}
-            >
-              {PRIORITY_LABELS[page.priority] ?? page.priority}
-            </span>
-            <span className="inline-flex items-center rounded-full bg-blue-50 text-blue-700 px-2 py-0.5 text-xs font-medium">
-              {PAGE_TYPE_LABELS[page.pageType] ?? page.pageType}
-            </span>
           </div>
         </div>
       </CardHeader>
+
       {expanded && (
-        <CardContent className="pt-0 space-y-3">
-          {keyComponents.length > 0 && (
-            <div>
-              <p className="text-xs font-medium text-muted-foreground mb-1.5">핵심 컴포넌트</p>
-              <div className="flex flex-wrap gap-1.5">
-                {keyComponents.map((comp) => (
-                  <span
-                    key={comp}
-                    className="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs text-slate-700"
-                  >
-                    {comp}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
+        <CardContent className="mt-2 space-y-4 border-t border-slate-100 pt-0">
+          <ComponentBlocks components={keyComponents} />
           {userFlows.length > 0 && (
             <div>
-              <p className="text-xs font-medium text-muted-foreground mb-1.5">사용자 흐름</p>
+              <p className="mb-1.5 text-xs font-medium text-muted-foreground">사용자 흐름</p>
               <ul className="space-y-1 text-xs text-slate-700">
                 {userFlows.map((flow) => (
-                  <li key={flow}>- {flow}</li>
+                  <li key={flow} className="flex gap-1.5">
+                    <span className="shrink-0 text-muted-foreground">→</span>
+                    <span>{flow}</span>
+                  </li>
                 ))}
               </ul>
             </div>
           )}
           {page.conceptNote && (
             <div>
-              <p className="text-xs font-medium text-muted-foreground mb-1">컨셉 메모</p>
-              <p className="text-xs text-slate-600 leading-5">{page.conceptNote}</p>
+              <p className="mb-1 text-xs font-medium text-muted-foreground">컨셉 메모</p>
+              <p className="rounded-md bg-slate-50 px-3 py-2 text-xs leading-5 text-slate-600">
+                {page.conceptNote}
+              </p>
             </div>
           )}
         </CardContent>
       )}
-      <div className="px-6 pb-3">
+
+      <div className="px-6 pb-3 pt-1">
         <button
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
-          className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
+          className="flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
         >
           {expanded ? (
             <>
@@ -126,7 +279,7 @@ function PlanningPageCard({ page }: { page: PlanningPageData }) {
             </>
           ) : (
             <>
-              <ChevronDown className="h-3 w-3" /> 상세 보기
+              <ChevronDown className="h-3 w-3" /> 컴포넌트 · 흐름 보기
             </>
           )}
         </button>
@@ -269,7 +422,7 @@ export default function PlanningPage() {
               <>
                 <div>
                   <p className="text-sm font-medium">제품 요약</p>
-                  <p className="mt-1 text-sm text-muted-foreground line-clamp-3">{spec.summary}</p>
+                  <p className="mt-1 line-clamp-3 text-sm text-muted-foreground">{spec.summary}</p>
                 </div>
                 <div>
                   <p className="text-sm font-medium">핵심 기능</p>
@@ -321,7 +474,7 @@ export default function PlanningPage() {
 
             {mustPages.length > 0 && (
               <div className="space-y-3">
-                <h2 className="text-sm font-semibold text-rose-700">Must - MVP 필수</h2>
+                <h2 className="text-sm font-semibold text-rose-700">Must — MVP 필수</h2>
                 {mustPages.map((page) => (
                   <PlanningPageCard key={page.id} page={page} />
                 ))}
@@ -330,7 +483,7 @@ export default function PlanningPage() {
 
             {shouldPages.length > 0 && (
               <div className="space-y-3">
-                <h2 className="text-sm font-semibold text-amber-700">Should - 빠른 후속</h2>
+                <h2 className="text-sm font-semibold text-amber-700">Should — 빠른 후속</h2>
                 {shouldPages.map((page) => (
                   <PlanningPageCard key={page.id} page={page} />
                 ))}
@@ -339,7 +492,7 @@ export default function PlanningPage() {
 
             {couldPages.length > 0 && (
               <div className="space-y-3">
-                <h2 className="text-sm font-semibold text-slate-500">Could - 장기 확장</h2>
+                <h2 className="text-sm font-semibold text-slate-500">Could — 장기 확장</h2>
                 {couldPages.map((page) => (
                   <PlanningPageCard key={page.id} page={page} />
                 ))}
