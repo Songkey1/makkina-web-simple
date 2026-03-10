@@ -141,6 +141,19 @@ export default function AuthPage() {
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
+              onInvalid={(event) => {
+                const input = event.currentTarget;
+                if (input.validity.valueMissing) {
+                  input.setCustomValidity('이메일을 입력해 주세요.');
+                } else if (input.validity.typeMismatch) {
+                  input.setCustomValidity(
+                    "올바른 이메일 형식으로 입력해 주세요. ('@'를 포함해야 합니다)",
+                  );
+                } else {
+                  input.setCustomValidity('');
+                }
+              }}
+              onInput={(event) => event.currentTarget.setCustomValidity('')}
               disabled={isLoading}
             />
             <Input
