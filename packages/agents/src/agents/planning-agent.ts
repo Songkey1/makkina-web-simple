@@ -36,6 +36,7 @@ export class PlanningAgent extends BaseAgent<PlanningInput, PlanningOutput> {
   constructor() {
     super({
       model: AI_MODELS.GEMINI,
+      temperature: 0.2,
       systemPrompt: `You are a product planning expert. Given a product summary, target users, and core features, generate a comprehensive list of UI pages for the service.
 
 For each page, provide:
