@@ -17,6 +17,12 @@ import { type AuthVariables, requireAuth } from '../middleware/auth.js';
 
 type AgentExecutionInsert = Omit<AgentExecution, 'id' | 'createdAt'>;
 
+function isQuotaError(error: string | undefined): boolean {
+  if (!error) return false;
+  const lower = error.toLowerCase();
+  return lower.includes('quota') || lower.includes('rate');
+}
+
 export const agentsRouter = new Hono<{ Variables: AuthVariables }>();
 
 agentsRouter.use('*', requireAuth);
@@ -69,6 +75,12 @@ agentsRouter.post('/:id/brainstorm/analyze', async (c) => {
   await logAgentExecution(result.execution);
 
   if (!result.success) {
+    if (isQuotaError(result.error)) {
+      return c.json(
+        { success: false, error: 'AI 요청 한도를 초과했습니다. 잠시 후 다시 시도해 주세요.' },
+        429,
+      );
+    }
     return c.json({ success: false, error: result.error }, 500);
   }
 
@@ -98,6 +110,12 @@ agentsRouter.post('/:id/spec/generate', async (c) => {
   await logAgentExecution(result.execution);
 
   if (!result.success) {
+    if (isQuotaError(result.error)) {
+      return c.json(
+        { success: false, error: 'AI 요청 한도를 초과했습니다. 잠시 후 다시 시도해 주세요.' },
+        429,
+      );
+    }
     return c.json({ success: false, error: result.error }, 500);
   }
 
@@ -128,6 +146,12 @@ agentsRouter.post('/:id/marketing/generate', async (c) => {
   await logAgentExecution(result.execution);
 
   if (!result.success) {
+    if (isQuotaError(result.error)) {
+      return c.json(
+        { success: false, error: 'AI 요청 한도를 초과했습니다. 잠시 후 다시 시도해 주세요.' },
+        429,
+      );
+    }
     return c.json({ success: false, error: result.error }, 500);
   }
 
@@ -158,6 +182,12 @@ agentsRouter.post('/:id/pricing/generate', async (c) => {
   await logAgentExecution(result.execution);
 
   if (!result.success) {
+    if (isQuotaError(result.error)) {
+      return c.json(
+        { success: false, error: 'AI 요청 한도를 초과했습니다. 잠시 후 다시 시도해 주세요.' },
+        429,
+      );
+    }
     return c.json({ success: false, error: result.error }, 500);
   }
 

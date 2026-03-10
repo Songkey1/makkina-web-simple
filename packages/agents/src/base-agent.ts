@@ -28,6 +28,7 @@ export abstract class BaseAgent<TInput extends AgentInput = AgentInput, TOutput 
       prompt: userPrompt,
       maxTokens: this.config.maxTokens ?? 4096,
       temperature: this.config.temperature ?? 0.7,
+      maxRetries: 0,
     });
 
     // Gemini 등 LLM이 JSON을 마크다운 코드블록으로 감싸서 반환하는 경우 제거
