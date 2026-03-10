@@ -163,6 +163,19 @@ export default function AuthPage() {
               type="password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
+              onInvalid={(event) => {
+                const input = event.currentTarget;
+                if (input.validity.valueMissing) {
+                  input.setCustomValidity('비밀번호를 입력해 주세요.');
+                } else if (input.validity.tooShort) {
+                  input.setCustomValidity(
+                    `비밀번호는 최소 8자 이상이어야 합니다. (현재 ${input.value.length}자)`,
+                  );
+                } else {
+                  input.setCustomValidity('');
+                }
+              }}
+              onInput={(event) => event.currentTarget.setCustomValidity('')}
               disabled={isLoading}
             />
             {error ? <p className="text-center text-sm text-destructive">{error}</p> : null}
