@@ -154,21 +154,10 @@ export default function HomePage() {
                 혼자 만드는 서비스의 첫 번째 공동창업자
               </div>
 
-              <h1 className="mt-8 text-5xl font-extrabold leading-[1.08] tracking-tight md:text-7xl">
+              <h1 className="mt-8 text-5xl font-extrabold leading-[1.15] tracking-tight md:text-7xl">
                 아이디어만 있으면,
                 <br />
-                나머지는{' '}
-                <span
-                  style={{
-                    background: 'linear-gradient(90deg, #F59E0B, #FBBF24, #FDE68A)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                  }}
-                >
-                  서비스갓이
-                </span>
-                <br />
-                한다.
+                나머지는 <span style={{ color: '#FBBF24' }}>서비스갓이 한다.</span>
               </h1>
 
               <p
