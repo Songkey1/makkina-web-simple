@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/components/ui/utils';
-import { Loader2, Zap } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { type ComponentProps, useState } from 'react';
 
@@ -114,9 +114,26 @@ export default function AuthPage() {
     <main className="flex min-h-screen items-center justify-center px-4">
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-4">
-          <div className="mx-auto flex items-center gap-2 text-lg font-semibold">
-            <Zap className="h-5 w-5 text-yellow-400" />
-            <span>서비스갓</span>
+          <div className="mx-auto flex items-center gap-2.5 text-lg font-semibold">
+            <div
+              style={{
+                width: 26,
+                height: 26,
+                background: 'linear-gradient(135deg, #7c3aed, #a855f7)',
+                borderRadius: 7,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontWeight: 800,
+                fontSize: 13,
+                color: '#fff',
+                fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+                flexShrink: 0,
+              }}
+            >
+              F
+            </div>
+            <span>Forge</span>
           </div>
           {/* 탭 리스트 */}
           <div className="flex rounded-lg border bg-muted p-1">

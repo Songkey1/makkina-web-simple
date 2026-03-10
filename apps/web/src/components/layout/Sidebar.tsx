@@ -1,7 +1,7 @@
 'use client';
 
 import { cn } from '@/components/ui/utils';
-import { LayoutDashboard, Settings, Zap } from 'lucide-react';
+import { LayoutDashboard, Settings } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -15,9 +15,26 @@ export function Sidebar() {
 
   return (
     <aside className="flex h-screen w-60 flex-col border-r bg-[hsl(var(--sidebar-background))] text-[hsl(var(--sidebar-foreground))]">
-      <div className="flex items-center gap-2 border-b border-[hsl(var(--sidebar-border))] px-4 py-5">
-        <Zap className="h-6 w-6 text-yellow-400" />
-        <span className="text-lg font-bold">서비스갓</span>
+      <div className="flex items-center gap-2.5 border-b border-[hsl(var(--sidebar-border))] px-4 py-5">
+        <div
+          style={{
+            width: 28,
+            height: 28,
+            background: 'linear-gradient(135deg, #7c3aed, #a855f7)',
+            borderRadius: 7,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontWeight: 800,
+            fontSize: 14,
+            color: '#fff',
+            fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+            flexShrink: 0,
+          }}
+        >
+          F
+        </div>
+        <span className="text-lg font-bold tracking-tight">Forge</span>
       </div>
       <nav className="flex-1 space-y-1 p-3">
         {navItems.map(({ href, label, icon: Icon }) => (

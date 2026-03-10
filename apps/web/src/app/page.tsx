@@ -8,11 +8,9 @@ import {
   DollarSign,
   Download,
   FileText,
-  Github,
   type LucideIcon,
   Megaphone,
   Sparkles,
-  Zap,
 } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -28,38 +26,56 @@ const features: Array<{
     step: '01',
     icon: Brain,
     title: '브레인스토밍',
-    description:
-      '머릿속에 있는 아이디어를 꺼내세요. 서비스갓이 타겟, 문제, 솔루션을 구조화해서 방향을 잡아드립니다.',
+    description: '머릿속 아이디어를 꺼내세요. 타겟·문제·솔루션을 구조화해 방향을 잡아드립니다.',
   },
   {
     step: '02',
     icon: FileText,
     title: '제품 스펙',
-    description:
-      "'뭘 만들어야 하지?'에서 '이걸 만들면 되겠다'로. 핵심 기능 목록과 유저 스토리를 자동으로 초안 작성합니다.",
+    description: '핵심 기능 목록과 유저 스토리를 자동 초안으로 작성합니다.',
   },
   {
     step: '03',
     icon: Megaphone,
     title: '마케팅 카피',
-    description:
-      '랜딩 페이지 문구, SNS 카피, 원페이저까지. 마케터 없이도 설득력 있는 카피를 바로 쓸 수 있습니다.',
+    description: '랜딩 카피, SNS 문구, 원페이저까지 설득력 있는 카피를 즉시 완성합니다.',
   },
   {
     step: '04',
     icon: DollarSign,
     title: '가격 전략',
-    description:
-      '얼마를 받아야 할지 막막하셨죠? 서비스 특성에 맞는 가격 구조와 플랜 옵션을 제안해드립니다.',
+    description: '서비스 특성에 맞는 가격 구조와 플랜 옵션을 제안해드립니다.',
   },
   {
     step: '05',
     icon: Download,
     title: '문서 내보내기',
-    description:
-      '완성된 기획 문서를 Notion, PDF, Markdown으로 바로 출력. 투자자 미팅이든, 개발자 온보딩이든 바로 쓸 수 있습니다.',
+    description: '완성 문서를 Notion·PDF·Markdown으로 즉시 출력합니다.',
   },
 ];
+
+const ForgeLogo = ({ size = 32 }: { size?: number }) => (
+  <div
+    style={{
+      width: size,
+      height: size,
+      background: 'linear-gradient(135deg, #7c3aed, #a855f7)',
+      borderRadius: Math.round(size * 0.28),
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      boxShadow: '0 0 24px rgba(124,58,237,0.5)',
+      fontWeight: 800,
+      fontSize: Math.round(size * 0.5),
+      color: '#fff',
+      letterSpacing: '-0.02em',
+      fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+      flexShrink: 0,
+    }}
+  >
+    F
+  </div>
+);
 
 export default function HomePage() {
   const router = useRouter();
@@ -67,70 +83,72 @@ export default function HomePage() {
 
   return (
     <div
-      className="relative min-h-screen"
+      className="relative min-h-screen overflow-x-hidden"
       style={{
-        background: '#080c14',
-        color: '#f8fafc',
+        background: '#04050c',
+        color: '#f1f5f9',
         fontFamily: "'Noto Sans KR', sans-serif",
       }}
     >
+      {/* Grid background */}
       <div
         className="pointer-events-none fixed inset-0 z-0"
         style={{
           backgroundImage:
-            'linear-gradient(rgba(245,158,11,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(245,158,11,0.035) 1px, transparent 1px)',
-          backgroundSize: '60px 60px',
+            'linear-gradient(rgba(139,92,246,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(139,92,246,0.045) 1px, transparent 1px)',
+          backgroundSize: '64px 64px',
         }}
       />
+      {/* Top radial glow */}
       <div
         className="pointer-events-none fixed inset-0 z-0"
         style={{
           background:
-            'radial-gradient(ellipse 80% 40% at 50% -5%, rgba(245,158,11,0.18), transparent)',
+            'radial-gradient(ellipse 80% 50% at 50% -5%, rgba(124,58,237,0.25), transparent)',
+        }}
+      />
+      {/* Left ambient glow */}
+      <div
+        className="pointer-events-none fixed inset-0 z-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 45% 70% at -5% 55%, rgba(124,58,237,0.07), transparent)',
         }}
       />
 
       <div className="relative z-10">
+        {/* ── Header ── */}
         <header
           className="sticky top-0 z-50 border-b"
           style={{
-            borderColor: 'rgba(255,255,255,0.06)',
-            background: 'rgba(8,12,20,0.85)',
-            backdropFilter: 'blur(12px)',
+            borderColor: 'rgba(255,255,255,0.05)',
+            background: 'rgba(4,5,12,0.82)',
+            backdropFilter: 'blur(16px)',
           }}
         >
           <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-            <div className="flex items-center gap-3 font-semibold tracking-tight">
-              <div
-                className="flex h-9 w-9 items-center justify-center rounded-xl"
-                style={{
-                  background: 'linear-gradient(135deg, #F59E0B, #FBBF24)',
-                  boxShadow: '0 0 28px rgba(245,158,11,0.45)',
-                }}
-              >
-                <Zap className="h-4 w-4" style={{ color: '#05070c' }} />
-              </div>
-              서비스갓
+            <div className="flex items-center gap-3">
+              <ForgeLogo size={32} />
+              <span style={{ fontWeight: 700, fontSize: 17, letterSpacing: '-0.03em' }}>Forge</span>
             </div>
-
-            <nav className="flex items-center gap-3">
+            <nav className="flex items-center gap-2">
               <Button
                 asChild
                 variant="ghost"
                 size="sm"
                 className="hover:bg-transparent"
-                style={{ color: '#94a3b8' }}
+                style={{ color: '#64748b' }}
               >
                 <Link href="/auth">로그인</Link>
               </Button>
-
               <Button
                 asChild
                 size="sm"
-                className="border-0"
+                className="border-0 font-semibold"
                 style={{
-                  background: 'linear-gradient(135deg, #F59E0B, #FBBF24)',
-                  color: '#05070c',
+                  background: 'linear-gradient(135deg, #7c3aed, #8b5cf6)',
+                  color: '#fff',
+                  boxShadow: '0 0 20px rgba(124,58,237,0.35)',
                 }}
               >
                 <Link href="/auth">무료로 시작하기</Link>
@@ -140,119 +158,156 @@ export default function HomePage() {
         </header>
 
         <main>
-          <section className="py-28 md:py-40">
+          {/* ── Hero ── */}
+          <section className="pb-28 pt-28 md:pb-36 md:pt-44">
             <div className="mx-auto max-w-5xl px-6 text-center">
+              {/* Badge */}
               <div
-                className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm"
+                className="mb-8 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium"
                 style={{
-                  background: 'rgba(245,158,11,0.1)',
-                  borderColor: 'rgba(245,158,11,0.25)',
-                  color: '#FBBF24',
+                  background: 'rgba(124,58,237,0.1)',
+                  borderColor: 'rgba(139,92,246,0.3)',
+                  color: '#a78bfa',
                 }}
               >
-                <Sparkles className="h-4 w-4" />
-                혼자 만드는 서비스의 첫 번째 공동창업자
+                <Sparkles className="h-3 w-3" />
+                AI 기반 제품 기획 워크플로우
               </div>
 
-              <h1 className="mt-8 text-5xl font-extrabold leading-[1.15] tracking-tight md:text-7xl">
-                아이디어만 있으면,
+              {/* Headline */}
+              <h1
+                className="text-5xl font-extrabold leading-[1.1] md:text-[72px]"
+                style={{ letterSpacing: '-0.04em' }}
+              >
+                아이디어를
                 <br />
-                나머지는 <span style={{ color: '#FBBF24' }}>서비스갓이 한다.</span>
+                <span
+                  style={{
+                    background: 'linear-gradient(135deg, #c4b5fd, #8b5cf6, #7c3aed)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    backgroundClip: 'text',
+                  }}
+                >
+                  제품으로 단조합니다.
+                </span>
               </h1>
 
+              {/* Subtitle */}
               <p
-                className="mx-auto mt-7 max-w-3xl text-base leading-8 md:text-lg"
-                style={{ color: '#94a3b8' }}
+                className="mx-auto mt-7 max-w-2xl text-base leading-8 md:text-lg"
+                style={{ color: '#64748b' }}
               >
-                브레인스토밍부터 가격 전략까지 - 팀 없이도, 컨설턴트 없이도 제대로 된 서비스를
-                만듭니다.
+                브레인스토밍부터 가격 전략까지 — 팀도, 컨설턴트도 없이,
+                <br className="hidden md:block" />
+                AI와 함께 오늘 안에 완성하세요.
               </p>
 
+              {/* CTA form */}
               <form
                 onSubmit={(event) => {
                   event.preventDefault();
                   router.push('/auth');
                 }}
-                className="mt-11"
+                className="mt-10"
               >
-                <div className="mx-auto flex w-full max-w-xl flex-col gap-3 sm:flex-row">
+                <div className="mx-auto flex w-full max-w-md flex-col gap-3 sm:flex-row">
                   <Input
                     type="email"
                     placeholder="이메일 주소"
                     required
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
-                    className="h-12"
+                    className="h-11 flex-1"
                     style={{
-                      background: 'rgba(255,255,255,0.06)',
-                      borderColor: 'rgba(255,255,255,0.1)',
-                      color: '#f8fafc',
+                      background: 'rgba(255,255,255,0.04)',
+                      borderColor: 'rgba(255,255,255,0.08)',
+                      color: '#f1f5f9',
                     }}
                   />
                   <Button
                     type="submit"
-                    className="h-12 shrink-0 border-0 px-6"
+                    className="h-11 shrink-0 border-0 px-5 font-semibold"
                     style={{
-                      background: 'linear-gradient(135deg, #F59E0B, #FBBF24)',
-                      color: '#05070c',
+                      background: 'linear-gradient(135deg, #7c3aed, #8b5cf6)',
+                      color: '#fff',
+                      boxShadow: '0 0 24px rgba(124,58,237,0.4)',
                     }}
                   >
-                    무료 시작
-                    <ArrowRight className="ml-1 h-4 w-4" />
+                    시작하기
+                    <ArrowRight className="ml-1.5 h-4 w-4" />
                   </Button>
                 </div>
-                <p className="mt-3 text-sm" style={{ color: '#94a3b8' }}>
+                <p className="mt-3 text-xs" style={{ color: '#475569' }}>
                   신용카드 불필요 · 무료로 시작
                 </p>
               </form>
             </div>
           </section>
 
-          <section className="pb-20">
+          {/* Divider */}
+          <div
+            className="mx-auto max-w-6xl px-6"
+            style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}
+          />
+
+          {/* ── Features ── */}
+          <section className="py-24">
             <div className="mx-auto max-w-6xl px-6">
-              <div className="mx-auto max-w-2xl text-center">
-                <h2 className="text-3xl font-bold md:text-4xl">5단계로 아이디어를 서비스로</h2>
-                <p className="mt-4" style={{ color: '#94a3b8' }}>
-                  막막한 기획 과정을 AI 워크플로우로 나눠서, 생각을 실행 가능한 문서와 전략으로
-                  바꿉니다.
+              <div className="mb-16 text-center">
+                <p
+                  className="text-xs font-semibold uppercase tracking-[0.22em]"
+                  style={{ color: '#7c3aed' }}
+                >
+                  워크플로우
+                </p>
+                <h2
+                  className="mt-3 text-3xl font-bold md:text-4xl"
+                  style={{ letterSpacing: '-0.03em' }}
+                >
+                  5단계로 완성하는 서비스 기획
+                </h2>
+                <p className="mt-4 text-sm" style={{ color: '#64748b' }}>
+                  막막한 기획 과정을 AI가 단계별로 안내합니다.
                 </p>
               </div>
 
-              <div className="mx-auto mt-14 grid max-w-5xl gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {features.map(({ step, icon: Icon, title, description }) => (
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {features.map(({ step, icon: Icon, title, description }, index) => (
                   <div
                     key={step}
-                    className={`group relative overflow-hidden rounded-2xl p-6 transition duration-300 hover:-translate-y-1 ${step === '05' ? 'lg:col-start-2' : ''}`}
+                    className={`group relative overflow-hidden rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1${index === 4 ? ' lg:col-start-2' : ''}`}
                     style={{
-                      background: 'rgba(255,255,255,0.04)',
-                      border: '1px solid rgba(255,255,255,0.07)',
+                      background: 'rgba(255,255,255,0.025)',
+                      border: '1px solid rgba(255,255,255,0.06)',
                     }}
                   >
+                    {/* Hover glow */}
                     <div
-                      className="pointer-events-none absolute inset-x-7 top-0 h-20 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
-                      style={{ background: 'rgba(245,158,11,0.22)' }}
+                      className="pointer-events-none absolute inset-x-8 top-0 h-16 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+                      style={{ background: 'rgba(124,58,237,0.35)' }}
                     />
+                    {/* Step number */}
                     <div
-                      className="absolute right-6 top-6 font-mono text-xs tracking-[0.24em]"
-                      style={{ color: '#475569' }}
+                      className="absolute right-5 top-5 font-mono text-xs tracking-[0.22em]"
+                      style={{ color: 'rgba(255,255,255,0.13)' }}
                     >
                       {step}
                     </div>
-
+                    {/* Icon */}
                     <div
-                      className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl"
+                      className="mb-5 flex h-10 w-10 items-center justify-center rounded-xl"
                       style={{
-                        background: 'rgba(245,158,11,0.16)',
-                        border: '1px solid rgba(245,158,11,0.28)',
+                        background: 'rgba(124,58,237,0.12)',
+                        border: '1px solid rgba(124,58,237,0.22)',
                       }}
                     >
-                      <Icon className="h-5 w-5" style={{ color: '#FBBF24' }} />
+                      <Icon className="h-5 w-5" style={{ color: '#a78bfa' }} />
                     </div>
-
-                    <h3 className="text-xl font-semibold" style={{ color: '#f8fafc' }}>
+                    <h3 className="text-base font-semibold" style={{ color: '#e2e8f0' }}>
                       {title}
                     </h3>
-                    <p className="mt-3 text-sm leading-7" style={{ color: '#94a3b8' }}>
+                    <p className="mt-2.5 text-sm leading-6" style={{ color: '#64748b' }}>
                       {description}
                     </p>
                   </div>
@@ -261,56 +316,67 @@ export default function HomePage() {
             </div>
           </section>
 
-          <section className="pb-24">
+          {/* ── CTA Banner ── */}
+          <section className="px-6 pb-24">
             <div
-              className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 rounded-3xl p-12 md:flex-row md:items-center"
+              className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl p-12"
               style={{
-                background: 'linear-gradient(135deg, rgba(245,158,11,0.2), rgba(251,191,36,0.08))',
-                border: '1px solid rgba(245,158,11,0.35)',
+                background: 'linear-gradient(135deg, rgba(124,58,237,0.16), rgba(139,92,246,0.05))',
+                border: '1px solid rgba(124,58,237,0.22)',
               }}
             >
-              <div>
-                <h2 className="text-3xl font-bold leading-tight md:text-4xl">
-                  이번 주 안에, 아이디어를
-                  <br />
-                  실행 가능한 계획으로 바꿔보세요.
-                </h2>
-                <p className="mt-3" style={{ color: '#fde68a' }}>
-                  지금 시작하면 오늘 안에 첫 서비스 초안까지 완성할 수 있습니다.
-                </p>
-              </div>
-              <Button
-                asChild
-                size="lg"
-                className="border-0 px-7"
+              {/* Decorative glow blob */}
+              <div
+                className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full"
                 style={{
-                  background: 'linear-gradient(135deg, #F59E0B, #FBBF24)',
-                  color: '#05070c',
+                  background: 'radial-gradient(circle, rgba(124,58,237,0.5), transparent 70%)',
+                  filter: 'blur(48px)',
+                  opacity: 0.4,
                 }}
-              >
-                <Link href="/auth">
-                  무료 시작
-                  <ArrowRight className="ml-1 h-4 w-4" />
-                </Link>
-              </Button>
+              />
+              <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+                <div>
+                  <h2
+                    className="text-3xl font-bold leading-tight md:text-4xl"
+                    style={{ letterSpacing: '-0.03em' }}
+                  >
+                    아이디어가 있다면,
+                    <br />
+                    오늘 시작하세요.
+                  </h2>
+                  <p className="mt-3 text-sm" style={{ color: '#a78bfa' }}>
+                    지금 시작하면 오늘 안에 첫 서비스 초안까지 완성할 수 있습니다.
+                  </p>
+                </div>
+                <Button
+                  asChild
+                  size="lg"
+                  className="shrink-0 border-0 px-8 font-semibold"
+                  style={{
+                    background: 'linear-gradient(135deg, #7c3aed, #8b5cf6)',
+                    color: '#fff',
+                    boxShadow: '0 0 30px rgba(124,58,237,0.4)',
+                  }}
+                >
+                  <Link href="/auth">
+                    무료로 시작하기
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              </div>
             </div>
           </section>
         </main>
 
-        <footer className="border-t py-8" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
+        {/* ── Footer ── */}
+        <footer className="border-t py-8" style={{ borderColor: 'rgba(255,255,255,0.05)' }}>
           <div className="mx-auto flex max-w-6xl items-center justify-between px-6">
-            <p className="text-sm" style={{ color: '#94a3b8' }}>
-              © 2026 서비스갓. All rights reserved.
-            </p>
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors"
-              style={{ color: '#94a3b8' }}
-            >
-              <Github className="h-5 w-5" />
-            </a>
+            <div className="flex items-center gap-2.5">
+              <ForgeLogo size={22} />
+              <p className="text-sm" style={{ color: '#475569' }}>
+                © 2026 Forge. All rights reserved.
+              </p>
+            </div>
           </div>
         </footer>
       </div>

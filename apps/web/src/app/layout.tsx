@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: '서비스갓 - 서비스 아이디어를 제품으로',
-  description: 'AI 에이전트와 함께 서비스 아이디어를 출시 가능한 제품으로 만들기',
+  title: 'Forge — 아이디어를 제품으로',
+  description: 'AI와 함께 아이디어를 제품으로 단조하세요. 브레인스토밍부터 가격 전략까지.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
