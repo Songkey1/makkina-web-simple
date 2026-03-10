@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const UserPlanSchema = z.enum(['free', 'pro']);
+export const UserPlanSchema = z.enum(['free', 'starter', 'pro', 'team']);
 
 export const UserSchema = z.object({
   id: z.string().uuid(),
