@@ -22,6 +22,17 @@ const brainstormEntries = [
 ] as const;
 
 async function mockWizardApi(page: Page) {
+  await page.route('**/api/auth/sign-in/email', async (route: Route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        token: 'test-token',
+        user: { id: 'user-1', email: 'founder@example.com', name: 'Test User' },
+      }),
+    });
+  });
+
   await page.route('**/api/projects', async (route: Route) => {
     const method = route.request().method();
 
@@ -92,7 +103,7 @@ test.describe('wizard flow', () => {
     await page.getByRole('button', { name: '만들기' }).click();
 
     await expect(page).toHaveURL(/\/project\/test-id\/brainstorm$/);
-    await expect(page.getByRole('heading', { name: '브레인스토밍' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '브레인스토밍', exact: true })).toBeVisible();
     await expect(
       page.getByPlaceholder(
         /예: AI가 아이디어를 받아 제품 스펙과 마케팅 카피를 자동으로 만들어주면 좋겠다\./,
