@@ -6,7 +6,16 @@
     "useIgnoreFile": true
   },
   "files": {
-    "ignore": ["node_modules", ".next", "dist", "build", "drizzle", ".opencode"]
+    "ignore": [
+      "node_modules",
+      ".next",
+      "dist",
+      "build",
+      "drizzle",
+      ".opencode",
+      "test-results",
+      "playwright-report"
+    ]
   },
   "formatter": {
     "enabled": true,
