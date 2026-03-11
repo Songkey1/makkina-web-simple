@@ -21,5 +21,13 @@ export const auth = betterAuth({
           },
         }
       : {}),
+    ...(env.KAKAO_CLIENT_ID
+      ? {
+          kakao: {
+            clientId: env.KAKAO_CLIENT_ID,
+            clientSecret: env.KAKAO_CLIENT_SECRET ?? '',
+          },
+        }
+      : {}),
   },
 });

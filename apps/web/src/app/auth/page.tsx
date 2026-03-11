@@ -33,6 +33,7 @@ export default function AuthPage() {
   const [name, setName] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+  const [isKakaoLoading, setIsKakaoLoading] = useState(false);
   const [error, setError] = useState('');
 
   const handleTabChange = (nextTab: AuthTab) => {
@@ -78,8 +79,11 @@ export default function AuthPage() {
     }
   };
 
-  const handleGoogleSignIn = async () => {
-    setIsGoogleLoading(true);
+  const isSocialLoading = isGoogleLoading || isKakaoLoading;
+
+  const handleSocialSignIn = async (provider: 'google' | 'kakao') => {
+    const setLoading = provider === 'google' ? setIsGoogleLoading : setIsKakaoLoading;
+    setLoading(true);
     setError('');
 
     try {
@@ -88,13 +92,14 @@ export default function AuthPage() {
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          provider: 'google',
+          provider,
           callbackURL: `${typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000'}/dashboard`,
         }),
       });
 
       if (!response.ok) {
-        setError('Google 로그인에 실패했습니다. 잠시 후 다시 시도해 주세요.');
+        const label = provider === 'google' ? 'Google' : '카카오';
+        setError(`${label} 로그인에 실패했습니다. 잠시 후 다시 시도해 주세요.`);
         return;
       }
 
@@ -106,7 +111,7 @@ export default function AuthPage() {
     } catch {
       setError(NETWORK_ERROR_MESSAGE);
     } finally {
-      setIsGoogleLoading(false);
+      setLoading(false);
     }
   };
 
@@ -231,7 +236,7 @@ export default function AuthPage() {
             {error ? <p className="text-center text-sm text-destructive">{error}</p> : null}
           </CardContent>
           <CardFooter className="flex flex-col gap-3">
-            <Button className="w-full" type="submit" disabled={isLoading || isGoogleLoading}>
+            <Button className="w-full" type="submit" disabled={isLoading || isSocialLoading}>
               {isLoading ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -255,8 +260,8 @@ export default function AuthPage() {
               type="button"
               variant="outline"
               className="w-full"
-              onClick={handleGoogleSignIn}
-              disabled={isLoading || isGoogleLoading}
+              onClick={() => handleSocialSignIn('google')}
+              disabled={isLoading || isSocialLoading}
             >
               {isGoogleLoading ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -286,6 +291,30 @@ export default function AuthPage() {
                 </svg>
               )}
               Google로 계속하기
+            </Button>
+            <Button
+              type="button"
+              className="w-full border-0 font-medium"
+              style={{ background: '#FEE500', color: '#191919' }}
+              onClick={() => handleSocialSignIn('kakao')}
+              disabled={isLoading || isSocialLoading}
+            >
+              {isKakaoLoading ? (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              ) : (
+                <svg
+                  className="mr-2 h-4 w-4"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 3C6.48 3 2 6.54 2 10.84c0 2.76 1.84 5.19 4.6 6.57-.2.73-.73 2.64-.84 3.05-.13.51.19.5.4.37.16-.11 2.6-1.77 3.65-2.49.7.1 1.42.16 2.19.16 5.52 0 10-3.54 10-7.66C22 6.54 17.52 3 12 3z"
+                    fill="#191919"
+                  />
+                </svg>
+              )}
+              카카오로 계속하기
             </Button>
           </CardFooter>
         </form>
