@@ -8,6 +8,7 @@ import { agentsRouter } from './routes/agents.js';
 import { brainstormRouter } from './routes/brainstorm.js';
 import { exportRouter } from './routes/export.js';
 import { healthRouter } from './routes/health.js';
+import { llmProxyRouter } from './routes/llm-proxy.js';
 import { marketingRouter } from './routes/marketing.js';
 import { planningRouter } from './routes/planning.js';
 import { pricingRouter } from './routes/pricing.js';
@@ -40,6 +41,7 @@ export function createApp() {
   app.route('/api/projects', planningRouter);
   app.route('/api/projects', pricingRouter);
   app.route('/api/projects', specRouter);
+  app.route('/api/llm', llmProxyRouter);
 
   app.notFound((c) => c.json({ error: 'Not found' }, 404));
 
