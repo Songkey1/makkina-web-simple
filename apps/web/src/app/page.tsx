@@ -38,6 +38,34 @@ const MuseLogo = ({ size = 32 }: { size?: number }) => (
   </div>
 );
 
+function HeroSteps() {
+  return (
+    <div className="hidden md:flex md:flex-col md:gap-5">
+      {steps.map(({ n, title, desc }) => (
+        <div key={n} className="flex items-start gap-4">
+          <div
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-mono text-xs font-semibold"
+            style={{
+              border: `1.5px solid ${n === '01' ? ACCENT : BORDER}`,
+              color: n === '01' ? ACCENT : MUTED,
+            }}
+          >
+            {n}
+          </div>
+          <div style={{ paddingTop: 2 }}>
+            <p className="text-sm font-bold" style={{ letterSpacing: '-0.02em' }}>
+              {title}
+            </p>
+            <p className="mt-0.5 text-xs" style={{ color: MUTED }}>
+              {desc}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function HomePage() {
   return (
     <div
@@ -82,42 +110,46 @@ export default function HomePage() {
 
       <main>
         <section className="px-6 pb-24 pt-24 md:pb-32 md:pt-40">
-          <div className="mx-auto max-w-6xl">
-            <p
-              className="text-xs font-semibold uppercase tracking-[0.22em]"
-              style={{ color: ACCENT }}
-            >
-              AI Product Planning
-            </p>
-            <h1
-              className="mt-7 text-[56px] font-extrabold leading-[1.04] md:text-[100px]"
-              style={{ letterSpacing: '-0.045em', maxWidth: '12ch' }}
-            >
-              생각을
-              <br />
-              <span style={{ color: ACCENT }}>제품</span>으로.
-            </h1>
-            <p className="mt-8 max-w-md text-base leading-7" style={{ color: '#6b7280' }}>
-              팀도, 컨설턴트도 필요 없습니다.
-              <br />
-              AI와 5단계 워크플로우로 아이디어를 실행 가능한 기획 문서로 완성하세요.
-            </p>
-            <div className="mt-10 flex items-center gap-4">
-              <Button
-                asChild
-                size="lg"
-                className="border-0 px-7 font-semibold"
-                style={{ background: '#1a1a1a', color: '#FAFAF8' }}
+          <div className="mx-auto flex max-w-6xl flex-col gap-16 md:flex-row md:items-center md:justify-between">
+            <div className="shrink-0">
+              <p
+                className="text-xs font-semibold uppercase tracking-[0.22em]"
+                style={{ color: ACCENT }}
               >
-                <Link href="/auth">
-                  무료로 시작하기
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-              <span className="text-xs" style={{ color: MUTED }}>
-                신용카드 불필요
-              </span>
+                AI Product Planning
+              </p>
+              <h1
+                className="mt-7 text-[56px] font-extrabold leading-[1.04] md:text-[80px] lg:text-[100px]"
+                style={{ letterSpacing: '-0.045em', maxWidth: '12ch' }}
+              >
+                생각을
+                <br />
+                <span style={{ color: ACCENT }}>제품</span>으로.
+              </h1>
+              <p className="mt-8 max-w-md text-base leading-7" style={{ color: '#6b7280' }}>
+                팀도, 컨설턴트도 필요 없습니다.
+                <br />
+                AI와 5단계 워크플로우로 아이디어를 실행 가능한 기획 문서로 완성하세요.
+              </p>
+              <div className="mt-10 flex items-center gap-4">
+                <Button
+                  asChild
+                  size="lg"
+                  className="border-0 px-7 font-semibold"
+                  style={{ background: '#1a1a1a', color: '#FAFAF8' }}
+                >
+                  <Link href="/auth">
+                    무료로 시작하기
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+                <span className="text-xs" style={{ color: MUTED }}>
+                  신용카드 불필요
+                </span>
+              </div>
             </div>
+
+            <HeroSteps />
           </div>
         </section>
 
