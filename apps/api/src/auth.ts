@@ -29,5 +29,13 @@ export const auth = betterAuth({
           },
         }
       : {}),
+    ...(env.NAVER_CLIENT_ID && env.NAVER_CLIENT_SECRET
+      ? {
+          naver: {
+            clientId: env.NAVER_CLIENT_ID,
+            clientSecret: env.NAVER_CLIENT_SECRET,
+          },
+        }
+      : {}),
   },
 });

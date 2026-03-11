@@ -34,6 +34,7 @@ export default function AuthPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const [isKakaoLoading, setIsKakaoLoading] = useState(false);
+  const [isNaverLoading, setIsNaverLoading] = useState(false);
   const [error, setError] = useState('');
 
   const handleTabChange = (nextTab: AuthTab) => {
@@ -79,10 +80,15 @@ export default function AuthPage() {
     }
   };
 
-  const isSocialLoading = isGoogleLoading || isKakaoLoading;
+  const isSocialLoading = isGoogleLoading || isKakaoLoading || isNaverLoading;
 
-  const handleSocialSignIn = async (provider: 'google' | 'kakao') => {
-    const setLoading = provider === 'google' ? setIsGoogleLoading : setIsKakaoLoading;
+  const handleSocialSignIn = async (provider: 'google' | 'kakao' | 'naver') => {
+    const loaderMap = {
+      google: setIsGoogleLoading,
+      kakao: setIsKakaoLoading,
+      naver: setIsNaverLoading,
+    };
+    const setLoading = loaderMap[provider];
     setLoading(true);
     setError('');
 
@@ -98,7 +104,8 @@ export default function AuthPage() {
       });
 
       if (!response.ok) {
-        const label = provider === 'google' ? 'Google' : '카카오';
+        const labelMap = { google: 'Google', kakao: '카카오', naver: '네이버' };
+        const label = labelMap[provider];
         setError(`${label} 로그인에 실패했습니다. 잠시 후 다시 시도해 주세요.`);
         return;
       }
@@ -315,6 +322,27 @@ export default function AuthPage() {
                 </svg>
               )}
               카카오로 계속하기
+            </Button>
+            <Button
+              type="button"
+              className="w-full border-0 font-medium"
+              style={{ background: '#03C75A', color: '#fff' }}
+              onClick={() => handleSocialSignIn('naver')}
+              disabled={isLoading || isSocialLoading}
+            >
+              {isNaverLoading ? (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              ) : (
+                <svg
+                  className="mr-2 h-4 w-4"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path d="M16.27 12.27 7.44 3H3v18h4.73V12.73L16.56 21H21V3h-4.73z" fill="#fff" />
+                </svg>
+              )}
+              네이버로 계속하기
             </Button>
           </CardFooter>
         </form>
