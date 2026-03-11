@@ -20,21 +20,21 @@ export function Sidebar() {
           style={{
             width: 28,
             height: 28,
-            background: 'linear-gradient(135deg, #7c3aed, #a855f7)',
-            borderRadius: 7,
+            borderRadius: '50%',
+            background: '#D4552A',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             fontWeight: 800,
             fontSize: 14,
             color: '#fff',
-            fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+            fontFamily: 'Georgia, "Times New Roman", serif',
             flexShrink: 0,
           }}
         >
-          F
+          M
         </div>
-        <span className="text-lg font-bold tracking-tight">Forge</span>
+        <span className="text-lg font-bold tracking-tight">Muse</span>
       </div>
       <nav className="flex-1 space-y-1 p-3">
         {navItems.map(({ href, label, icon: Icon }) => (

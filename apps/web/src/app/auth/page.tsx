@@ -131,21 +131,21 @@ export default function AuthPage() {
               style={{
                 width: 26,
                 height: 26,
-                background: 'linear-gradient(135deg, #7c3aed, #a855f7)',
-                borderRadius: 7,
+                borderRadius: '50%',
+                background: '#D4552A',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 fontWeight: 800,
                 fontSize: 13,
                 color: '#fff',
-                fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+                fontFamily: 'Georgia, "Times New Roman", serif',
                 flexShrink: 0,
               }}
             >
-              F
+              M
             </div>
-            <span>Forge</span>
+            <span>Muse</span>
           </div>
           {/* 탭 리스트 */}
           <div className="flex rounded-lg border bg-muted p-1">
