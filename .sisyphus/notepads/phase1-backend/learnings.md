@@ -67,3 +67,8 @@
 - Better Auth Drizzle 어댑터는 Drizzle 인스턴스의 full schema에 의존하기보다 `drizzleAdapter(db, { provider: 'pg', schema: authSchema })`로 `user/session/account/verification` 모델을 명시적으로 전달해야 `model "user" was not found` 초기화 오류를 안정적으로 피할 수 있다.
 - 앱 도메인 테이블(`schema.ts`)과 인증 테이블(`auth-schema.ts`)을 분리해도, `db` 생성 시 `{ ...schema, ...authSchema }`로 합쳐 전달하면 기존 쿼리 타입 추론을 유지하면서 Better Auth 런타임 요구사항을 함께 만족시킬 수 있다.
 - `drizzle-kit push`가 별도 auth 스키마 파일을 반영하게 하려면 `apps/api/drizzle.config.ts`의 `schema` 설정을 단일 파일 경로가 아닌 배열(또는 glob)로 확장해야 실제 DB에 auth 테이블이 생성된다.
+
+## [2026-03-10] Better Auth Google OAuth 조건부 활성화
+
+- `apps/api/src/env.ts`에서 `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET`를 `z.string().min(1).optional()`로 선언하면 로컬 기본 로그인 흐름을 깨지 않고 Google OAuth 설정 유무만 토글할 수 있다.
+- `apps/api/src/auth.ts`의 `socialProviders`는 빈 객체 고정값 대신 조건부 object spread 패턴을 쓰면 두 값이 모두 있을 때만 `google` provider가 등록되어 개발/배포 환경 차이를 안전하게 흡수한다.
