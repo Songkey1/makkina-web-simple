@@ -123,6 +123,15 @@ export const agentExecutions = pgTable('agent_executions', {
   createdAt: timestamp('created_at').notNull().defaultNow(),
 });
 
+export const feedbacks = pgTable('feedbacks', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: text('user_id'),
+  userEmail: varchar('user_email', { length: 255 }),
+  message: text('message').notNull(),
+  page: varchar('page', { length: 255 }),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+});
+
 export const planningPages = pgTable('planning_pages', {
   id: uuid('id').primaryKey().defaultRandom(),
   projectId: uuid('project_id')

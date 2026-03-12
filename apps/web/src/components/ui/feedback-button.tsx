@@ -1,6 +1,7 @@
 'use client';
 
-import { CheckCircle, MessageSquare } from 'lucide-react';
+import { apiClient } from '@/lib/api-client';
+import { CheckCircle, Loader2, MessageSquare } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
@@ -19,6 +20,8 @@ export function FeedbackButton() {
   const [open, setOpen] = useState(false);
   const [feedback, setFeedback] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     if (!submitted) {
@@ -40,11 +43,25 @@ export function FeedbackButton() {
     if (!nextOpen) {
       setFeedback('');
       setSubmitted(false);
+      setError('');
     }
   };
 
-  const handleSubmit = () => {
-    setSubmitted(true);
+  const handleSubmit = async () => {
+    setIsSubmitting(true);
+    setError('');
+
+    try {
+      await apiClient.post('/api/feedback', {
+        message: feedback.trim(),
+        page: typeof window !== 'undefined' ? window.location.pathname : undefined,
+      });
+      setSubmitted(true);
+    } catch {
+      setError('전송에 실패했습니다. 잠시 후 다시 시도해주세요.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -76,8 +93,10 @@ export function FeedbackButton() {
               value={feedback}
               onChange={(event) => setFeedback(event.target.value)}
             />
+            {error ? <p className="text-sm text-destructive">{error}</p> : null}
             <DialogFooter>
-              <Button disabled={feedback.trim() === ''} onClick={handleSubmit}>
+              <Button disabled={feedback.trim() === '' || isSubmitting} onClick={handleSubmit}>
+                {isSubmitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
                 보내기
               </Button>
             </DialogFooter>
