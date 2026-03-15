@@ -4,6 +4,18 @@ import * as authSchema from './db/auth-schema.js';
 import { db } from './db/index.js';
 import { env } from './env.js';
 
+const trustedOrigins = Array.from(
+  new Set([
+    env.WEB_URL,
+    env.BETTER_AUTH_URL,
+    ...(env.TRUSTED_ORIGINS
+      ? env.TRUSTED_ORIGINS.split(',')
+          .map((origin) => origin.trim())
+          .filter((origin) => origin.length > 0)
+      : []),
+  ]),
+);
+
 export const auth = betterAuth({
   database: drizzleAdapter(db, {
     provider: 'pg',
@@ -12,7 +24,7 @@ export const auth = betterAuth({
   emailAndPassword: { enabled: true },
   secret: env.BETTER_AUTH_SECRET,
   baseURL: env.BETTER_AUTH_URL,
-  trustedOrigins: [env.WEB_URL],
+  trustedOrigins,
   socialProviders: {
     ...(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
       ? {

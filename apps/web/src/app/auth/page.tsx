@@ -19,7 +19,7 @@ import { type ComponentProps, useEffect, useState } from 'react';
 type AuthTab = 'login' | 'signup';
 type FormSubmitHandler = NonNullable<ComponentProps<'form'>['onSubmit']>;
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL?.trim() || '';
 
 const LOGIN_ERROR_MESSAGE = '이메일 또는 비밀번호가 올바르지 않습니다.';
 const SIGNUP_ERROR_MESSAGE = '회원가입에 실패했습니다. 입력 정보를 확인해 주세요.';

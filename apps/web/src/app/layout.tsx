@@ -25,7 +25,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'MAKINNA — 당신의 아이디어에 신을 내려보내다',
+  title: 'MAKINNA — 아이디어를 제품으로, AI와 함께 기획하세요',
   description: 'AI와 7단계 워크플로우로 아이디어를 실행 가능한 기획 문서로 완성하세요.',
 };
 

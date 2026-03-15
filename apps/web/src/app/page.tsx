@@ -2,154 +2,354 @@
 
 import { MakinnaLogo } from '@/components/MakinnaLogo';
 import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
+import {
+  ArrowRight,
+  Brain,
+  ChevronDown,
+  FileText,
+  Layers,
+  Palette,
+  PenTool,
+  Rocket,
+  Sparkles,
+  TrendingUp,
+  Zap,
+} from 'lucide-react';
 import Link from 'next/link';
+import { useState } from 'react';
+
+const ACCENT = '#10B981';
 
 const steps = [
-  { number: '01', title: '브레인스토밍', desc: '자유 텍스트를 AI가 구조화합니다.' },
-  { number: '02', title: '제품 정의', desc: '기능 목록과 MVP 범위를 설계합니다.' },
-  { number: '03', title: '서비스 기획', desc: '화면 구조와 사용자 흐름을 기획합니다.' },
-  { number: '04', title: '브랜딩', desc: '브랜드 이름, 톤, 컬러를 생성합니다.' },
-  { number: '05', title: '마케팅', desc: '포지셔닝과 채널 전략을 수립합니다.' },
-  { number: '06', title: '가격 설계', desc: '가격 모델과 티어를 구성합니다.' },
-  { number: '07', title: '내보내기', desc: '모든 결과를 문서로 패키징합니다.' },
+  { number: '01', title: '브레인스토밍', desc: '자유 텍스트를 AI가 7개 카테고리로 구조화합니다.', icon: Brain },
+  { number: '02', title: '제품 정의', desc: '기능 목록과 MVP 범위를 설계합니다.', icon: Layers },
+  { number: '03', title: '서비스 기획', desc: '화면 구조와 사용자 흐름을 기획합니다.', icon: PenTool },
+  { number: '04', title: '브랜딩', desc: '브랜드 이름, 톤, 컬러를 생성합니다.', icon: Palette },
+  { number: '05', title: '마케팅', desc: '포지셔닝과 채널 전략을 수립합니다.', icon: TrendingUp },
+  { number: '06', title: '가격 설계', desc: '가격 모델과 티어를 구성합니다.', icon: FileText },
+  { number: '07', title: '내보내기', desc: '모든 결과를 문서로 패키징합니다.', icon: Rocket },
 ];
 
-function HeroSteps() {
+const services = [
+  {
+    label: 'AI 구조화',
+    title: '브레인스토밍',
+    desc: '머릿속 아이디어를 자유롭게 입력하면, Claude AI가 핵심 아이디어, 타겟 고객, 차별점 등 7개 카테고리로 자동 정리합니다.',
+    icon: Brain,
+  },
+  {
+    label: 'AI 기획',
+    title: '제품 · 서비스 설계',
+    desc: '구조화된 아이디어를 기반으로 기능 목록, 사용자 스토리, 화면 구조, MVP 범위까지 체계적으로 설계합니다.',
+    icon: Layers,
+  },
+  {
+    label: 'AI 크리에이티브',
+    title: '브랜딩 · 마케팅',
+    desc: 'Gemini AI가 브랜드 네이밍, 톤앤매너, 컬러 팔레트, 포지셔닝 전략, 채널별 마케팅 카피를 생성합니다.',
+    icon: Palette,
+  },
+  {
+    label: 'AI 전략',
+    title: '가격 · 내보내기',
+    desc: 'GPT가 경쟁사 참조 기반 가격 모델을 설계하고, 모든 결과물을 실행 가능한 문서로 패키징합니다.',
+    icon: Zap,
+  },
+];
+
+const faqs = [
+  {
+    q: 'MAKINNA는 어떤 서비스인가요?',
+    a: 'MAKINNA는 AI와 7단계 워크플로우로 서비스 아이디어를 실행 가능한 기획 문서로 만들어주는 플랫폼입니다. 브레인스토밍부터 브랜딩, 마케팅, 가격 설계까지 한 번에 완성됩니다.',
+  },
+  {
+    q: '어떤 AI가 사용되나요?',
+    a: 'Claude(구조화·기획), Gemini(크리에이티브·브랜딩), GPT(전략·가격 설계) 3종의 AI가 각 단계에 최적화되어 배정됩니다.',
+  },
+  {
+    q: '기획 완성까지 얼마나 걸리나요?',
+    a: '평균 5분 내에 7단계 전체를 완료할 수 있습니다. 각 단계에서 AI가 초안을 생성하고, 사용자가 검토·수정하는 방식입니다.',
+  },
+  {
+    q: '무료로 사용할 수 있나요?',
+    a: '네, 무료 플랜에서 프로젝트 1개와 각 단계별 AI 생성 1회를 제공합니다. 신용카드 없이 바로 시작할 수 있습니다.',
+  },
+  {
+    q: '어떤 결과물을 받을 수 있나요?',
+    a: '제품 스펙 문서, 브랜드 가이드, 마케팅 카피 모음, 가격표, 실행 로드맵 등을 Markdown 또는 PDF로 내보낼 수 있습니다.',
+  },
+  {
+    q: '기존에 진행 중인 아이디어도 가능한가요?',
+    a: '물론입니다. 초기 아이디어부터 이미 구체화된 사업 계획까지, 어떤 단계에서든 시작할 수 있습니다.',
+  },
+];
+
+function Marquee({ children, reverse = false }: { children: React.ReactNode; reverse?: boolean }) {
   return (
-    <div className="hidden md:flex md:flex-col md:gap-5">
-      {steps.map(({ number, title, desc }) => (
-        <div key={number} className="flex items-start gap-4">
-          <div
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-semibold ${
-              number === '01'
-                ? 'border-primary text-primary'
-                : 'border-border text-muted-foreground'
-            }`}
-          >
-            {number}
-          </div>
-          <div className="pt-0.5">
-            <p className="text-sm font-bold tracking-tight">{title}</p>
-            <p className="mt-0.5 text-xs text-muted-foreground">{desc}</p>
-          </div>
-        </div>
-      ))}
+    <div className="flex overflow-hidden select-none">
+      <div
+        className={`flex shrink-0 items-center gap-8 ${reverse ? 'animate-marquee-reverse' : 'animate-marquee'}`}
+      >
+        {children}
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function FaqItem({ q, a }: { q: string; a: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="border-b border-white/10">
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        className="flex w-full items-center justify-between py-6 text-left"
+      >
+        <span className="text-lg font-semibold">{q}</span>
+        <ChevronDown
+          className={`h-5 w-5 shrink-0 text-white/40 transition-transform ${open ? 'rotate-180' : ''}`}
+        />
+      </button>
+      {open && <p className="pb-6 text-[15px] leading-relaxed text-white/60">{a}</p>}
     </div>
   );
 }
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans">
-      <header className="border-b border-border">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <Link href="/" className="flex items-center gap-2.5 text-foreground no-underline">
-            <MakinnaLogo size={30} />
-            <span className="text-[17px] font-bold tracking-tight">MAKINNA</span>
+    <div className="min-h-screen bg-[#0A0A0A] text-white" style={{ fontFamily: 'var(--font-body), sans-serif' }}>
+      {/* ─── Nav ─── */}
+      <header className="sticky top-0 z-50 border-b border-white/5 bg-[#0A0A0A]/80 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+          <Link href="/" className="flex items-center gap-2.5 text-white no-underline">
+            <MakinnaLogo size={26} />
+            <span className="font-heading text-[15px] font-bold tracking-tight">MAKINNA</span>
           </Link>
-          <nav className="flex items-center gap-3">
-            <Button
-              asChild
-              variant="ghost"
-              size="sm"
-              className="text-muted-foreground hover:bg-transparent"
-            >
-              <Link href="/auth">로그인</Link>
-            </Button>
-            <Button asChild size="sm" className="border-0 font-semibold">
-              <Link href="/auth">시작하기</Link>
-            </Button>
+          <nav className="hidden items-center gap-8 text-sm text-white/60 md:flex">
+            <a href="#features" className="transition-colors hover:text-white">기능</a>
+            <a href="#workflow" className="transition-colors hover:text-white">워크플로우</a>
+            <a href="#faq" className="transition-colors hover:text-white">FAQ</a>
           </nav>
+          <div className="flex items-center gap-3">
+            <Link href="/auth" className="hidden text-sm text-white/60 transition-colors hover:text-white md:block">
+              로그인
+            </Link>
+            <Link
+              href="/auth"
+              className="rounded-full px-5 py-2 text-sm font-medium text-black transition-colors"
+              style={{ backgroundColor: ACCENT }}
+            >
+              시작하기
+            </Link>
+          </div>
         </div>
       </header>
 
       <main>
-        <section className="relative px-6 pb-24 pt-24 md:pb-32 md:pt-40">
-          <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2">
-            <div className="h-[500px] w-[500px] rounded-full bg-gradient-to-br from-primary/20 via-accent/10 to-transparent blur-3xl" />
+        {/* ─── Hero ─── */}
+        <section className="relative overflow-hidden px-6 pb-20 pt-24 md:pb-32 md:pt-40">
+          <div className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2">
+            <div
+              className="h-[600px] w-[600px] rounded-full opacity-20 blur-[120px]"
+              style={{ background: `radial-gradient(circle, ${ACCENT}, transparent 70%)` }}
+            />
           </div>
-          <div className="relative mx-auto flex max-w-6xl flex-col gap-16 md:flex-row md:items-center md:justify-between">
-            <div className="shrink-0">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
-                AI Product Planning
-              </p>
-              <h1
-                className="mt-7 text-[56px] font-extrabold leading-[1.04] md:text-[80px] lg:text-[100px]"
-                style={{ letterSpacing: '-0.045em', maxWidth: '12ch' }}
-              >
-                당신의 아이디어에
-                <br />
-                <span className="text-primary">신</span>을 내려보내다
-              </h1>
-              <p className="mt-8 max-w-md text-base leading-7 text-muted-foreground">
-                AI와 7단계 워크플로우로 아이디어를 실행 가능한 기획 문서로 완성하세요.
-              </p>
-              <div className="mt-10 flex items-center gap-4">
-                <Button asChild size="lg" className="border-0 px-7 font-semibold">
-                  <Link href="/auth">
-                    무료로 시작하기
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-                <span className="text-xs text-muted-foreground">신용카드 불필요</span>
-              </div>
+          <div className="relative mx-auto max-w-5xl text-center">
+            <div
+              className="mx-auto mb-8 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium"
+              style={{ borderColor: `${ACCENT}33`, color: ACCENT }}
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              AI-Powered Product Planning
             </div>
-
-            <HeroSteps />
+            <h1
+              className="font-heading text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl lg:text-8xl"
+              style={{ letterSpacing: '-0.04em' }}
+            >
+              MAKINNA
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/50 md:text-lg">
+              아이디어를 체계적인 서비스 기획으로 전환하는 AI 플랫폼.
+              브레인스토밍부터 브랜딩, 마케팅, 가격 설계까지 — 7단계 워크플로우로 한 번에 완성합니다.
+            </p>
+            <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+              <Link
+                href="/auth"
+                className="inline-flex items-center gap-2 rounded-full px-8 py-3 text-sm font-semibold text-black transition-opacity hover:opacity-90"
+                style={{ backgroundColor: ACCENT }}
+              >
+                무료로 시작하기
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <span className="text-sm text-white/30">신용카드 불필요</span>
+            </div>
           </div>
         </section>
 
-        <section className="border-t border-border px-6 py-20">
+        {/* ─── Marquee ─── */}
+        <section className="border-y border-white/5 py-5">
+          <Marquee>
+            {['AI 서비스 기획', '브레인스토밍', '제품 정의', '브랜딩', '마케팅', '가격 설계', '문서 내보내기'].map(
+              (t) => (
+                <span key={t} className="flex items-center gap-8 text-xl font-bold uppercase tracking-wide text-white/10">
+                  {t}
+                  <span style={{ color: ACCENT }}>✦</span>
+                </span>
+              ),
+            )}
+          </Marquee>
+        </section>
+
+        {/* ─── Stats ─── */}
+        <section className="px-6 py-20">
+          <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-12 md:gap-20">
+            {[
+              { value: '7단계', label: 'AI 워크플로우' },
+              { value: '3종 AI', label: 'Claude · Gemini · GPT' },
+              { value: '~5분', label: '평균 기획 완성 시간' },
+            ].map(({ value, label }) => (
+              <div key={label} className="text-center">
+                <p className="font-heading text-3xl font-bold md:text-4xl" style={{ color: ACCENT }}>
+                  {value}
+                </p>
+                <p className="mt-2 text-sm text-white/40">{label}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ─── Services (Cyrclo style 2x2 grid) ─── */}
+        <section id="features" className="px-6 py-20 md:py-28">
           <div className="mx-auto max-w-6xl">
-            <p className="mb-12 text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-              워크플로우
+            <p className="text-xs font-semibold uppercase tracking-[0.25em]" style={{ color: ACCENT }}>
+              Our Solutions
             </p>
-            <div className="grid gap-px md:grid-cols-7">
-              {steps.map(({ number, title, desc }, i) => (
+            <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight md:text-5xl">
+              기획의 모든 단계를
+              <br />
+              하나의 플랫폼에서
+            </h2>
+            <div className="mt-16 grid gap-5 md:grid-cols-2">
+              {services.map(({ label, title, desc, icon: Icon }) => (
                 <div
-                  key={number}
-                  className={`py-6 md:pr-8 md:py-0 ${
-                    i < steps.length - 1 ? 'border-b border-border md:border-b-0' : ''
-                  }`}
+                  key={title}
+                  className="group relative overflow-hidden rounded-2xl border border-white/5 bg-white/[0.02] p-8 transition-all hover:border-white/10 hover:bg-white/[0.04] md:p-10"
                 >
-                  <span className="font-mono text-[11px] font-medium text-primary">{number}</span>
-                  <h3 className="mt-2 text-[15px] font-bold tracking-tight">{title}</h3>
-                  <p className="mt-1.5 text-[13px] leading-5 text-muted-foreground">{desc}</p>
+                  <div className="flex items-center gap-3">
+                    <div
+                      className="flex h-10 w-10 items-center justify-center rounded-xl"
+                      style={{ backgroundColor: `${ACCENT}15`, color: ACCENT }}
+                    >
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <span className="text-xs font-medium uppercase tracking-widest text-white/30">{label}</span>
+                  </div>
+                  <h3 className="mt-6 text-xl font-bold">{title}</h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-white/50">{desc}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="bg-foreground px-6 py-24 text-background md:py-32">
+        {/* ─── Workflow (7 Steps) ─── */}
+        <section id="workflow" className="border-t border-white/5 px-6 py-20 md:py-28">
           <div className="mx-auto max-w-6xl">
-            <div className="flex flex-col items-start justify-between gap-10 md:flex-row md:items-end">
-              <h2
-                className="text-4xl font-extrabold leading-[1.1] md:text-[56px]"
-                style={{ letterSpacing: '-0.04em', maxWidth: '14ch' }}
-              >
-                아이디어가 있다면, 지금 시작하세요.
+            <div className="text-center">
+              <p className="text-xs font-semibold uppercase tracking-[0.25em]" style={{ color: ACCENT }}>
+                Workflow
+              </p>
+              <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight md:text-4xl">
+                7단계로 완성하는 서비스 기획
               </h2>
-              <Button
-                asChild
-                size="lg"
-                className="shrink-0 border-0 bg-primary px-7 font-semibold text-primary-foreground hover:bg-primary/90"
+            </div>
+            <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {steps.slice(0, 4).map(({ number, title, desc, icon: Icon }) => (
+                <div key={number} className="rounded-xl border border-white/5 bg-white/[0.02] p-6">
+                  <div className="flex items-center justify-between">
+                    <span
+                      className="flex h-8 w-8 items-center justify-center rounded-lg font-mono text-xs font-bold"
+                      style={{ backgroundColor: `${ACCENT}15`, color: ACCENT }}
+                    >
+                      {number}
+                    </span>
+                    <Icon className="h-4 w-4 text-white/20" />
+                  </div>
+                  <h3 className="mt-5 text-[15px] font-bold">{title}</h3>
+                  <p className="mt-2 text-[13px] leading-relaxed text-white/40">{desc}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mx-auto mt-4 grid max-w-4xl gap-4 sm:grid-cols-3">
+              {steps.slice(4).map(({ number, title, desc, icon: Icon }) => (
+                <div key={number} className="rounded-xl border border-white/5 bg-white/[0.02] p-6">
+                  <div className="flex items-center justify-between">
+                    <span
+                      className="flex h-8 w-8 items-center justify-center rounded-lg font-mono text-xs font-bold"
+                      style={{ backgroundColor: `${ACCENT}15`, color: ACCENT }}
+                    >
+                      {number}
+                    </span>
+                    <Icon className="h-4 w-4 text-white/20" />
+                  </div>
+                  <h3 className="mt-5 text-[15px] font-bold">{title}</h3>
+                  <p className="mt-2 text-[13px] leading-relaxed text-white/40">{desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ─── FAQ ─── */}
+        <section id="faq" className="border-t border-white/5 px-6 py-20 md:py-28">
+          <div className="mx-auto max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.25em]" style={{ color: ACCENT }}>
+              FAQ
+            </p>
+            <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight md:text-4xl">자주 묻는 질문</h2>
+            <div className="mt-12">
+              {faqs.map(({ q, a }) => (
+                <FaqItem key={q} q={q} a={a} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ─── CTA ─── */}
+        <section className="px-6 py-24 md:py-32">
+          <div className="mx-auto max-w-4xl text-center">
+            <h2
+              className="font-heading text-4xl font-bold tracking-tight md:text-6xl"
+              style={{ letterSpacing: '-0.03em' }}
+            >
+              지금, 기획을 시작하세요
+            </h2>
+            <p className="mx-auto mt-6 max-w-lg text-white/40">
+              복잡한 기획 과정을 AI가 체계적으로 도와줍니다. 무료로 시작하고, 첫 프로젝트를 완성해보세요.
+            </p>
+            <div className="mt-10">
+              <Link
+                href="/auth"
+                className="inline-flex items-center gap-2 rounded-full px-8 py-3.5 text-sm font-semibold text-black transition-opacity hover:opacity-90"
+                style={{ backgroundColor: ACCENT }}
               >
-                <Link href="/auth">
-                  시작하기
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
+                무료로 시작하기
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-border px-6 py-6">
-        <div className="mx-auto flex max-w-6xl items-center gap-2.5">
-          <MakinnaLogo size={18} />
-          <p className="text-xs text-muted-foreground">© 2026 MAKINNA</p>
+      {/* ─── Footer ─── */}
+      <footer className="border-t border-white/5 px-6 py-10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 sm:flex-row">
+          <div className="flex items-center gap-2.5">
+            <MakinnaLogo size={20} />
+            <span className="font-heading text-sm font-bold">MAKINNA</span>
+          </div>
+          <p className="text-xs text-white/30">© 2026 MAKINNA. All rights reserved.</p>
         </div>
       </footer>
     </div>

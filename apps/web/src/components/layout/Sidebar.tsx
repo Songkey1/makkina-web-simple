@@ -3,9 +3,12 @@
 import { MakinnaLogo } from '@/components/MakinnaLogo';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { cn } from '@/components/ui/utils';
-import { LayoutDashboard, Settings } from 'lucide-react';
+import { LayoutDashboard, LogOut, Settings } from 'lucide-react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { useState } from 'react';
+
+const API_BASE = process.env.NEXT_PUBLIC_API_URL?.trim() || '';
 
 const navItems = [
   { href: '/dashboard', label: '대시보드', icon: LayoutDashboard },
@@ -14,6 +17,16 @@ const navItems = [
 
 export function Sidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const [isSigningOut, setIsSigningOut] = useState(false);
+  const handleSignOut = async () => {
+    setIsSigningOut(true);
+    try {
+      await fetch(`${API_BASE}/api/auth/sign-out`, { method: 'POST', credentials: 'include' });
+      router.push('/');
+    } catch { router.push('/'); }
+    finally { setIsSigningOut(false); }
+  };
 
   return (
     <aside className="flex h-screen w-60 flex-col border-r bg-sidebar text-sidebar-foreground">
@@ -38,8 +51,11 @@ export function Sidebar() {
           </Link>
         ))}
       </nav>
-      <div className="border-t border-sidebar-border p-3">
+      <div className="flex items-center justify-between border-t border-sidebar-border p-3">
         <ThemeToggle />
+        <button type="button" onClick={handleSignOut} disabled={isSigningOut} className="flex h-8 w-8 items-center justify-center rounded-md text-sidebar-foreground/70 transition-colors hover:bg-sidebar-accent hover:text-white disabled:opacity-50" aria-label="로그아웃" title="로그아웃">
+          <LogOut className="h-4 w-4" />
+        </button>
       </div>
     </aside>
   );

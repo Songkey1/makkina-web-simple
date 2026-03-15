@@ -27,13 +27,13 @@ function getStatusBadgeClass(status: Project['status']) {
     case 'brainstorm':
       return 'bg-blue-100 text-blue-700';
     case 'planning':
-      return 'bg-indigo-100 text-indigo-700';
+      return 'bg-emerald-100 text-emerald-700';
     case 'branding':
       return 'bg-pink-100 text-pink-700';
     case 'complete':
       return 'bg-emerald-100 text-emerald-700';
     default:
-      return 'bg-violet-100 text-violet-700';
+      return 'bg-emerald-100 text-emerald-700';
   }
 }
 

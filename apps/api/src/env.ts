@@ -8,6 +8,7 @@ const EnvSchema = z.object({
   API_PORT: z.coerce.number().default(3001),
   API_HOST: z.string().default('0.0.0.0'),
   WEB_URL: z.string().url().default('http://localhost:3000'),
+  TRUSTED_ORIGINS: z.string().optional(),
   ANTHROPIC_API_KEY: z.string().min(1),
   OPENAI_API_KEY: z.string().min(1),
   GOOGLE_GENERATIVE_AI_API_KEY: z.string().min(1),

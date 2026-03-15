@@ -5,7 +5,7 @@ export function MakinnaLogo({ size = 32 }: { size?: number }) {
         width: size,
         height: size,
         borderRadius: '22%',
-        background: 'linear-gradient(135deg, hsl(245 82% 60%), hsl(258 90% 66%))',
+        background: 'linear-gradient(135deg, hsl(142 76% 36%), hsl(160 84% 39%))',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
