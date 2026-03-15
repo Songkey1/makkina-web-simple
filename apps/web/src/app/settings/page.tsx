@@ -4,7 +4,8 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Loader2 } from 'lucide-react';
+import { Loader2, Monitor, Moon, Sun } from 'lucide-react';
+import { useTheme } from 'next-themes';
 import { useRouter } from 'next/navigation';
 import { type FormEvent, useEffect, useState } from 'react';
 
@@ -33,6 +34,8 @@ async function getErrorMessage(response: Response, fallback: string) {
 
 export default function SettingsPage() {
   const router = useRouter();
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
 
   const [sessionUser, setSessionUser] = useState<SessionUser | null>(null);
   const [isSessionLoading, setIsSessionLoading] = useState(true);
@@ -52,6 +55,10 @@ export default function SettingsPage() {
 
   const [accountError, setAccountError] = useState('');
   const [isSigningOut, setIsSigningOut] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const loadSession = async () => {
@@ -241,6 +248,45 @@ export default function SettingsPage() {
                   저장
                 </Button>
               </form>
+            )}
+          </CardContent>
+        </Card>
+
+        <hr className="border-border" />
+
+        <Card>
+          <CardHeader>
+            <CardTitle>테마</CardTitle>
+            <CardDescription>화면 테마를 선택하세요.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {mounted ? (
+              <div className="flex gap-2">
+                {[
+                  { value: 'system', label: '시스템', icon: Monitor },
+                  { value: 'light', label: '라이트', icon: Sun },
+                  { value: 'dark', label: '다크', icon: Moon },
+                ].map((option) => {
+                  const Icon = option.icon;
+                  return (
+                    <button
+                      key={option.value}
+                      type="button"
+                      onClick={() => setTheme(option.value)}
+                      className={`flex items-center gap-2 rounded-lg border px-4 py-2 text-sm transition-colors ${
+                        theme === option.value
+                          ? 'border-primary bg-primary/5 text-primary'
+                          : 'border-border text-muted-foreground hover:border-primary/50'
+                      }`}
+                    >
+                      <Icon className="h-4 w-4" />
+                      {option.label}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="h-10" />
             )}
           </CardContent>
         </Card>

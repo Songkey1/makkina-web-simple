@@ -1,5 +1,6 @@
 'use client';
 
+import { MakinnaLogo } from '@/components/MakinnaLogo';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -13,7 +14,7 @@ import { Input } from '@/components/ui/input';
 import { cn } from '@/components/ui/utils';
 import { Loader2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { type ComponentProps, useState } from 'react';
+import { type ComponentProps, useEffect, useState } from 'react';
 
 type AuthTab = 'login' | 'signup';
 type FormSubmitHandler = NonNullable<ComponentProps<'form'>['onSubmit']>;
@@ -25,16 +26,37 @@ const SIGNUP_ERROR_MESSAGE = '회원가입에 실패했습니다. 입력 정보�
 const SIGNUP_CONFLICT_ERROR_MESSAGE = '이미 사용 중인 이메일입니다.';
 const NETWORK_ERROR_MESSAGE = '네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.';
 
+const STORAGE_KEY_EMAIL = 'makinna_saved_email';
+const STORAGE_KEY_PASSWORD = 'makinna_saved_password';
+const STORAGE_KEY_REMEMBER_EMAIL = 'makinna_remember_email';
+const STORAGE_KEY_REMEMBER_PASSWORD = 'makinna_remember_password';
+
 export default function AuthPage() {
   const router = useRouter();
   const [tab, setTab] = useState<AuthTab>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
+  const [rememberEmail, setRememberEmail] = useState(false);
+  const [rememberPassword, setRememberPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    const savedRememberEmail = localStorage.getItem(STORAGE_KEY_REMEMBER_EMAIL) === 'true';
+    const savedRememberPassword = localStorage.getItem(STORAGE_KEY_REMEMBER_PASSWORD) === 'true';
+    setRememberEmail(savedRememberEmail);
+    setRememberPassword(savedRememberPassword);
+    if (savedRememberEmail) {
+      setEmail(localStorage.getItem(STORAGE_KEY_EMAIL) ?? '');
+    }
+    if (savedRememberPassword) {
+      setPassword(localStorage.getItem(STORAGE_KEY_PASSWORD) ?? '');
+    }
+  }, []);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const [isKakaoLoading, setIsKakaoLoading] = useState(false);
   const [isNaverLoading, setIsNaverLoading] = useState(false);
+  const [isFacebookLoading, setIsFacebookLoading] = useState(false);
   const [error, setError] = useState('');
 
   const handleTabChange = (nextTab: AuthTab) => {
@@ -72,6 +94,21 @@ export default function AuthPage() {
         return;
       }
 
+      if (!isSignup) {
+        localStorage.setItem(STORAGE_KEY_REMEMBER_EMAIL, String(rememberEmail));
+        localStorage.setItem(STORAGE_KEY_REMEMBER_PASSWORD, String(rememberPassword));
+        if (rememberEmail) {
+          localStorage.setItem(STORAGE_KEY_EMAIL, email);
+        } else {
+          localStorage.removeItem(STORAGE_KEY_EMAIL);
+        }
+        if (rememberPassword) {
+          localStorage.setItem(STORAGE_KEY_PASSWORD, password);
+        } else {
+          localStorage.removeItem(STORAGE_KEY_PASSWORD);
+        }
+      }
+
       router.push('/dashboard');
     } catch {
       setError(NETWORK_ERROR_MESSAGE);
@@ -80,13 +117,14 @@ export default function AuthPage() {
     }
   };
 
-  const isSocialLoading = isGoogleLoading || isKakaoLoading || isNaverLoading;
+  const isSocialLoading = isGoogleLoading || isKakaoLoading || isNaverLoading || isFacebookLoading;
 
-  const handleSocialSignIn = async (provider: 'google' | 'kakao' | 'naver') => {
+  const handleSocialSignIn = async (provider: 'google' | 'kakao' | 'naver' | 'facebook') => {
     const loaderMap = {
       google: setIsGoogleLoading,
       kakao: setIsKakaoLoading,
       naver: setIsNaverLoading,
+      facebook: setIsFacebookLoading,
     };
     const setLoading = loaderMap[provider];
     setLoading(true);
@@ -104,7 +142,12 @@ export default function AuthPage() {
       });
 
       if (!response.ok) {
-        const labelMap = { google: 'Google', kakao: '카카오', naver: '네이버' };
+        const labelMap = {
+          google: 'Google',
+          kakao: '카카오',
+          naver: '네이버',
+          facebook: 'Facebook',
+        };
         const label = labelMap[provider];
         setError(`${label} 로그인에 실패했습니다. 잠시 후 다시 시도해 주세요.`);
         return;
@@ -127,25 +170,8 @@ export default function AuthPage() {
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-4">
           <div className="mx-auto flex items-center gap-2.5 text-lg font-semibold">
-            <div
-              style={{
-                width: 26,
-                height: 26,
-                borderRadius: '50%',
-                background: '#D4552A',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontWeight: 800,
-                fontSize: 13,
-                color: '#fff',
-                fontFamily: 'Georgia, "Times New Roman", serif',
-                flexShrink: 0,
-              }}
-            >
-              M
-            </div>
-            <span>Muse</span>
+            <MakinnaLogo size={26} />
+            <span>MAKINNA</span>
           </div>
           {/* 탭 리스트 */}
           <div className="flex rounded-lg border bg-muted p-1">
@@ -180,7 +206,7 @@ export default function AuthPage() {
             <CardTitle>{tab === 'login' ? '로그인' : '회원가입'}</CardTitle>
             <CardDescription>
               {tab === 'login'
-                ? '아이디어를 제품으로 만드는 여정을 다시 시작하세요.'
+                ? '아이디어에 신을 내려보내는 여정을 다시 시작하세요.'
                 : '새 계정을 만들고 첫 프로젝트를 시작하세요.'}
             </CardDescription>
           </div>
@@ -190,6 +216,8 @@ export default function AuthPage() {
             {tab === 'signup' ? (
               <Input
                 required
+                name="name"
+                autoComplete="name"
                 placeholder="이름"
                 type="text"
                 value={name}
@@ -199,6 +227,8 @@ export default function AuthPage() {
             ) : null}
             <Input
               required
+              name="email"
+              autoComplete="email"
               placeholder="이메일"
               type="email"
               value={email}
@@ -220,6 +250,8 @@ export default function AuthPage() {
             />
             <Input
               required
+              name="password"
+              autoComplete={tab === 'login' ? 'current-password' : 'new-password'}
               minLength={8}
               placeholder="비밀번호"
               type="password"
@@ -240,6 +272,28 @@ export default function AuthPage() {
               onInput={(event) => event.currentTarget.setCustomValidity('')}
               disabled={isLoading}
             />
+            {tab === 'login' ? (
+              <div className="flex items-center gap-4">
+                <label className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                  <input
+                    type="checkbox"
+                    checked={rememberEmail}
+                    onChange={(e) => setRememberEmail(e.target.checked)}
+                    className="accent-primary"
+                  />
+                  아이디 저장
+                </label>
+                <label className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                  <input
+                    type="checkbox"
+                    checked={rememberPassword}
+                    onChange={(e) => setRememberPassword(e.target.checked)}
+                    className="accent-primary"
+                  />
+                  비밀번호 저장
+                </label>
+              </div>
+            ) : null}
             {error ? <p className="text-center text-sm text-destructive">{error}</p> : null}
           </CardContent>
           <CardFooter className="flex flex-col gap-3">
@@ -343,6 +397,30 @@ export default function AuthPage() {
                 </svg>
               )}
               네이버로 계속하기
+            </Button>
+            <Button
+              type="button"
+              className="w-full border-0 font-medium"
+              style={{ background: '#1877F2', color: '#fff' }}
+              onClick={() => handleSocialSignIn('facebook')}
+              disabled={isLoading || isSocialLoading}
+            >
+              {isFacebookLoading ? (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              ) : (
+                <svg
+                  className="mr-2 h-4 w-4"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M24 12.073c0-6.627-5.373-12-12-12S0 5.446 0 12.073c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+                    fill="#fff"
+                  />
+                </svg>
+              )}
+              Facebook으로 계속하기
             </Button>
           </CardFooter>
         </form>

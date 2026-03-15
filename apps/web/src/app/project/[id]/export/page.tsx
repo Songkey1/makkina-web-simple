@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { apiClient } from '@/lib/api-client';
 import type {
   BrainstormEntry,
+  BrandIdentity,
   MarketingAsset,
   PricingPlan,
   ProductSpec,
@@ -17,6 +18,7 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   type ExportSection,
   buildExportSections,
+  extractBrandingResult,
   extractMarketingResult,
   extractPricingResult,
   extractSpecResult,
@@ -36,6 +38,7 @@ export default function ExportPage() {
   const [project, setProject] = useState<Project | null>(null);
   const [brainstormEntries, setBrainstormEntries] = useState<BrainstormEntry[]>([]);
   const [productSpec, setProductSpec] = useState<ProductSpec | null>(null);
+  const [brandIdentity, setBrandIdentity] = useState<BrandIdentity | null>(null);
   const [marketingAssets, setMarketingAssets] = useState<MarketingAsset[]>([]);
   const [pricingPlan, setPricingPlan] = useState<PricingPlan | null>(null);
   const [selectedFormat, setSelectedFormat] = useState<ClientExportFormat>('markdown');
@@ -62,12 +65,14 @@ export default function ExportPage() {
         setMarketingAssets(loadedAssets);
 
         try {
-          const [loadedSpec, loadedPricing] = await Promise.all([
+          const [loadedSpec, loadedBranding, loadedPricing] = await Promise.all([
             apiClient.get<ProductSpec>(`/api/projects/${projectId}/spec`),
+            apiClient.get<BrandIdentity>(`/api/projects/${projectId}/branding`),
             apiClient.get<PricingPlan>(`/api/projects/${projectId}/pricing`),
           ]);
 
           setProductSpec(loadedSpec);
+          setBrandIdentity(loadedBranding);
           setPricingPlan(loadedPricing);
         } catch {
           try {
@@ -75,6 +80,15 @@ export default function ExportPage() {
             setProductSpec(loadedSpec);
           } catch {
             setProductSpec(null);
+          }
+
+          try {
+            const loadedBranding = await apiClient.get<BrandIdentity>(
+              `/api/projects/${projectId}/branding`,
+            );
+            setBrandIdentity(loadedBranding);
+          } catch {
+            setBrandIdentity(null);
           }
 
           try {
@@ -103,10 +117,11 @@ export default function ExportPage() {
       project,
       brainstormEntries,
       spec: extractSpecResult(productSpec),
+      branding: extractBrandingResult(brandIdentity),
       marketing: extractMarketingResult(marketingAssets),
       pricing: extractPricingResult(pricingPlan),
     });
-  }, [brainstormEntries, marketingAssets, pricingPlan, productSpec, project]);
+  }, [brainstormEntries, brandIdentity, marketingAssets, pricingPlan, productSpec, project]);
 
   const handleGenerate = async () => {
     setIsGenerating(true);
@@ -115,7 +130,7 @@ export default function ExportPage() {
     try {
       const content = renderExportContent(
         selectedFormat,
-        project?.title ?? '서비스갓 프로젝트',
+        project?.title ?? '마키나 프로젝트',
         sections,
       );
       setGeneratedContent(content);
@@ -162,7 +177,7 @@ export default function ExportPage() {
   return (
     <section className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 py-8">
       <div>
-        <p className="text-sm font-medium text-muted-foreground">Step 6 of 6</p>
+        <p className="text-sm font-medium text-muted-foreground">Step 7 of 7</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight">문서 내보내기</h1>
         <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
           지금까지 생성한 결과를 하나의 문서로 묶고 원하는 형식으로 복사하거나 다운로드합니다.
@@ -177,7 +192,7 @@ export default function ExportPage() {
 
       <div className="grid gap-6 lg:grid-cols-[0.72fr_1.28fr]">
         <div className="space-y-6">
-          <Card className="border-slate-200">
+          <Card className="border-border">
             <CardHeader>
               <CardTitle className="text-xl">형식 선택</CardTitle>
               <CardDescription>출력 포맷은 미리보기와 다운로드 형식에 반영됩니다.</CardDescription>
@@ -188,8 +203,8 @@ export default function ExportPage() {
                   key={option.value}
                   className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors ${
                     selectedFormat === option.value
-                      ? 'border-slate-900 bg-slate-900 text-white'
-                      : 'border-slate-200 bg-white'
+                      ? 'border-foreground bg-foreground text-background'
+                      : 'border-border bg-card'
                   }`}
                 >
                   <input
@@ -204,7 +219,9 @@ export default function ExportPage() {
                     <p className="text-sm font-medium">{option.label}</p>
                     <p
                       className={`mt-1 text-xs ${
-                        selectedFormat === option.value ? 'text-slate-300' : 'text-muted-foreground'
+                        selectedFormat === option.value
+                          ? 'text-muted-foreground'
+                          : 'text-muted-foreground'
                       }`}
                     >
                       {option.description}
@@ -215,7 +232,7 @@ export default function ExportPage() {
             </CardContent>
           </Card>
 
-          <Card className="border-slate-200">
+          <Card className="border-border">
             <CardHeader>
               <CardTitle className="text-xl">포함 섹션</CardTitle>
               <CardDescription>현재 프로젝트 데이터에서 조합된 섹션입니다.</CardDescription>
@@ -226,7 +243,7 @@ export default function ExportPage() {
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" /> 불러오는 중...
                 </div>
               ) : (
-                <ul className="space-y-2 text-sm text-slate-700">
+                <ul className="space-y-2 text-sm text-card-foreground">
                   {sections.map((section) => (
                     <li key={section.title}>- {section.title}</li>
                   ))}
@@ -241,7 +258,7 @@ export default function ExportPage() {
           </Button>
         </div>
 
-        <Card className="border-slate-200">
+        <Card className="border-border">
           <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <CardTitle className="text-xl">생성 결과</CardTitle>
@@ -264,7 +281,7 @@ export default function ExportPage() {
           </CardHeader>
           <CardContent>
             <textarea
-              className="min-h-[520px] w-full resize-none rounded-xl border border-slate-200 bg-slate-950 p-4 font-mono text-xs leading-6 text-slate-100"
+              className="min-h-[520px] w-full resize-none rounded-xl border border-border bg-foreground p-4 font-mono text-xs leading-6 text-background"
               readOnly
               value={generatedContent || '문서를 생성하면 결과가 여기에 표시됩니다.'}
             />

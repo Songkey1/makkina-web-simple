@@ -135,13 +135,13 @@ export default function BrainstormPage() {
     <section className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-6 py-8">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-sm font-medium text-muted-foreground">Step 1 of 5</p>
+          <p className="text-sm font-medium text-muted-foreground">Step 1 of 7</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight">브레인스토밍</h1>
           <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
             흩어진 아이디어를 입력하면 AI가 서비스 컨셉, 고객, 문제, 차별점을 구조화합니다.
           </p>
         </div>
-        <Card className="min-w-72 border-dashed bg-slate-50/70">
+        <Card className="min-w-72 border-dashed bg-muted/70">
           <CardContent className="flex items-center justify-between gap-4 p-4">
             <div>
               <p className="text-sm font-medium">{project?.title ?? '프로젝트 로딩 중'}</p>
@@ -159,7 +159,7 @@ export default function BrainstormPage() {
       ) : null}
 
       <div className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
-        <Card className="border-slate-200 shadow-sm">
+        <Card className="border-border shadow-sm">
           <CardHeader>
             <CardTitle className="text-xl">아이디어 입력</CardTitle>
             <CardDescription>
@@ -190,17 +190,14 @@ export default function BrainstormPage() {
         </Card>
 
         <div className="space-y-6">
-          <Card className="border-slate-200">
+          <Card className="border-border">
             <CardHeader>
               <CardTitle className="text-xl">카테고리 현황</CardTitle>
               <CardDescription>균형 있게 채워질수록 다음 단계의 품질이 좋아집니다.</CardDescription>
             </CardHeader>
             <CardContent className="grid grid-cols-2 gap-3">
               {stats.map((item) => (
-                <div
-                  key={item.category}
-                  className="rounded-lg border border-slate-200 bg-white p-3"
-                >
+                <div key={item.category} className="rounded-lg border border-border bg-card p-3">
                   <p className="text-xs text-muted-foreground">{item.label}</p>
                   <p className="mt-1 text-2xl font-semibold">{item.count}</p>
                 </div>
@@ -208,7 +205,7 @@ export default function BrainstormPage() {
             </CardContent>
           </Card>
 
-          <Card className="border-slate-200">
+          <Card className="border-border">
             <CardHeader>
               <CardTitle className="text-xl">최근 분석</CardTitle>
               <CardDescription>방금 생성된 결과에 confidence를 함께 표시합니다.</CardDescription>
@@ -223,7 +220,7 @@ export default function BrainstormPage() {
                   return (
                     <div
                       key={`${item.category}-${item.text}`}
-                      className={`rounded-xl border ${config.accent} bg-white p-4`}
+                      className={`rounded-xl border ${config.accent} bg-card p-4`}
                     >
                       <div className="mb-3 flex items-center justify-between gap-3">
                         <Badge className={config.color}>{config.label}</Badge>
@@ -231,7 +228,7 @@ export default function BrainstormPage() {
                           신뢰도 {Math.round(item.confidence * 100)}%
                         </span>
                       </div>
-                      <p className="text-sm leading-6 text-slate-700">{item.text}</p>
+                      <p className="text-sm leading-6 text-card-foreground">{item.text}</p>
                     </div>
                   );
                 })
@@ -241,7 +238,7 @@ export default function BrainstormPage() {
         </div>
       </div>
 
-      <Card className="border-slate-200">
+      <Card className="border-border">
         <CardHeader>
           <CardTitle className="text-xl">정리된 브레인스토밍</CardTitle>
           <CardDescription>
@@ -266,13 +263,13 @@ export default function BrainstormPage() {
                 )?.confidence;
 
                 return (
-                  <Card key={entry.id} className={`border ${config.accent} bg-white shadow-none`}>
+                  <Card key={entry.id} className={`border ${config.accent} bg-card shadow-none`}>
                     <CardContent className="space-y-3 p-5">
                       <div className="flex items-center justify-between gap-3">
                         <Badge className={config.color}>{config.label}</Badge>
                         <span className="text-xs text-muted-foreground">#{entry.order + 1}</span>
                       </div>
-                      <p className="text-sm leading-6 text-slate-700">{entry.rawText}</p>
+                      <p className="text-sm leading-6 text-card-foreground">{entry.rawText}</p>
                       {confidence ? (
                         <p className="text-xs text-muted-foreground">
                           최근 분석 신뢰도 {Math.round(confidence * 100)}%

@@ -120,7 +120,7 @@ export default function PricingPage() {
     <section className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 py-8">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-sm font-medium text-muted-foreground">Step 5 of 6</p>
+          <p className="text-sm font-medium text-muted-foreground">Step 6 of 7</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight">가격 설계</h1>
           <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
             제품 가치와 타겟 시장을 기준으로 초반 SaaS 가격 구조를 제안합니다.
@@ -143,7 +143,7 @@ export default function PricingPage() {
       ) : null}
 
       <div className="grid gap-6 lg:grid-cols-[0.78fr_1.22fr]">
-        <Card className="border-slate-200">
+        <Card className="border-border">
           <CardHeader>
             <CardTitle className="text-xl">가격 산정 입력</CardTitle>
             <CardDescription>
@@ -163,7 +163,7 @@ export default function PricingPage() {
         </Card>
 
         {isLoading ? (
-          <Card className="border-slate-200">
+          <Card className="border-border">
             <CardContent className="flex min-h-80 items-center justify-center text-sm text-muted-foreground">
               <Loader2 className="mr-2 h-4 w-4 animate-spin" /> 불러오는 중...
             </CardContent>
@@ -172,7 +172,7 @@ export default function PricingPage() {
           <div className="space-y-6">
             <div className="grid gap-4 md:grid-cols-3">
               {pricing.recommendedTiers.map((tier) => (
-                <Card key={tier.name} className="border-slate-200">
+                <Card key={tier.name} className="border-border">
                   <CardHeader>
                     <CardTitle className="text-xl">{tier.name}</CardTitle>
                     <CardDescription>
@@ -180,7 +180,7 @@ export default function PricingPage() {
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <ul className="space-y-2 text-sm leading-6 text-slate-700">
+                    <ul className="space-y-2 text-sm leading-6 text-card-foreground">
                       {tier.features.map((feature) => (
                         <li key={feature}>- {feature}</li>
                       ))}
@@ -190,7 +190,7 @@ export default function PricingPage() {
               ))}
             </div>
 
-            <Card className="border-slate-200 bg-slate-50">
+            <Card className="border-border bg-muted">
               <CardHeader>
                 <CardTitle className="text-xl">제안 근거</CardTitle>
               </CardHeader>
@@ -198,7 +198,7 @@ export default function PricingPage() {
                 {pricing.rationale.length === 0 ? (
                   <p className="text-sm text-muted-foreground">아직 근거가 없습니다.</p>
                 ) : (
-                  <ul className="space-y-2 text-sm leading-6 text-slate-700">
+                  <ul className="space-y-2 text-sm leading-6 text-card-foreground">
                     {pricing.rationale.map((item) => (
                       <li key={item}>- {item}</li>
                     ))}

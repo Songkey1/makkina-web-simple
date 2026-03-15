@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const AssetTypeSchema = z.enum(['naming', 'onepager', 'landing', 'sns']);
+export const AssetTypeSchema = z.enum(['naming', 'channel', 'onepager', 'landing', 'sns']);
 
 export const MarketingAssetSchema = z.object({
   id: z.string().uuid(),

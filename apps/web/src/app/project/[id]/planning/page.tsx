@@ -176,7 +176,7 @@ function WireframePreview({ pageType }: { pageType: string }) {
   };
 
   return (
-    <div className="h-[72px] w-24 shrink-0 overflow-hidden rounded-md border border-slate-200 bg-white p-1">
+    <div className="h-[72px] w-24 shrink-0 overflow-hidden rounded-md border border-border bg-card p-1">
       {frames[pageType] ?? frames.etc}
     </div>
   );
@@ -208,7 +208,7 @@ function PlanningPageCard({ page }: { page: PlanningPageData }) {
   const userFlows = toStringArray(page.userFlows);
 
   return (
-    <Card className="border-slate-200">
+    <Card className="border-border">
       <CardHeader className="pb-2">
         <div className="flex items-start gap-3">
           <WireframePreview pageType={page.pageType} />
@@ -241,12 +241,12 @@ function PlanningPageCard({ page }: { page: PlanningPageData }) {
       </CardHeader>
 
       {expanded && (
-        <CardContent className="mt-2 space-y-4 border-t border-slate-100 pt-0">
+        <CardContent className="mt-2 space-y-4 border-t border-border pt-0">
           <ComponentBlocks components={keyComponents} />
           {userFlows.length > 0 && (
             <div>
               <p className="mb-1.5 text-xs font-medium text-muted-foreground">사용자 흐름</p>
-              <ul className="space-y-1 text-xs text-slate-700">
+              <ul className="space-y-1 text-xs text-card-foreground">
                 {userFlows.map((flow) => (
                   <li key={flow} className="flex gap-1.5">
                     <span className="shrink-0 text-muted-foreground">→</span>
@@ -259,7 +259,7 @@ function PlanningPageCard({ page }: { page: PlanningPageData }) {
           {page.conceptNote && (
             <div>
               <p className="mb-1 text-xs font-medium text-muted-foreground">컨셉 메모</p>
-              <p className="rounded-md bg-slate-50 px-3 py-2 text-xs leading-5 text-slate-600">
+              <p className="rounded-md bg-muted px-3 py-2 text-xs leading-5 text-muted-foreground">
                 {page.conceptNote}
               </p>
             </div>
@@ -385,7 +385,7 @@ export default function PlanningPage() {
     <section className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 py-8">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-sm font-medium text-muted-foreground">Step 3 of 6</p>
+          <p className="text-sm font-medium text-muted-foreground">Step 3 of 7</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight">서비스 기획</h1>
           <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
             제품 정의를 바탕으로 서비스에 필요한 화면 목록과 각 페이지의 역할을 기획합니다.
@@ -443,7 +443,7 @@ export default function PlanningPage() {
         </Card>
 
         {isLoading ? (
-          <Card className="border-slate-200">
+          <Card className="border-border">
             <CardContent className="flex min-h-80 items-center justify-center text-sm text-muted-foreground">
               <Loader2 className="mr-2 h-4 w-4 animate-spin" /> 불러오는 중...
             </CardContent>
@@ -451,12 +451,12 @@ export default function PlanningPage() {
         ) : pages.length > 0 ? (
           <div className="space-y-6">
             {siteStructure && (
-              <Card className="border-slate-200 bg-slate-950 text-slate-50">
+              <Card className="border-border bg-foreground text-background">
                 <CardHeader>
-                  <CardTitle className="text-xl text-slate-50">사이트 구조</CardTitle>
+                  <CardTitle className="text-xl text-background">사이트 구조</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm leading-7 text-slate-300">{siteStructure}</p>
+                  <p className="text-sm leading-7 text-muted-foreground">{siteStructure}</p>
                 </CardContent>
               </Card>
             )}
@@ -464,12 +464,12 @@ export default function PlanningPage() {
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <Layout className="h-4 w-4" />
               <span>총 {pages.length}개 페이지</span>
-              <span className="text-slate-300">·</span>
+              <span className="text-muted-foreground/50">·</span>
               <span className="text-rose-600">Must {mustPages.length}</span>
-              <span className="text-slate-300">·</span>
+              <span className="text-muted-foreground/50">·</span>
               <span className="text-amber-600">Should {shouldPages.length}</span>
-              <span className="text-slate-300">·</span>
-              <span className="text-slate-500">Could {couldPages.length}</span>
+              <span className="text-muted-foreground/50">·</span>
+              <span className="text-muted-foreground">Could {couldPages.length}</span>
             </div>
 
             {mustPages.length > 0 && (
@@ -492,7 +492,7 @@ export default function PlanningPage() {
 
             {couldPages.length > 0 && (
               <div className="space-y-3">
-                <h2 className="text-sm font-semibold text-slate-500">Could — 장기 확장</h2>
+                <h2 className="text-sm font-semibold text-muted-foreground">Could — 장기 확장</h2>
                 {couldPages.map((page) => (
                   <PlanningPageCard key={page.id} page={page} />
                 ))}
@@ -513,7 +513,7 @@ export default function PlanningPage() {
           <Link href={`/project/${projectId}/spec`}>이전</Link>
         </Button>
         <Button asChild>
-          <Link href={`/project/${projectId}/marketing`}>다음 단계</Link>
+          <Link href={`/project/${projectId}/branding`}>다음 단계</Link>
         </Button>
       </div>
     </section>

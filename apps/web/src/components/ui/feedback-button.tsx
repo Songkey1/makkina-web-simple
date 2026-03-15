@@ -75,9 +75,7 @@ export function FeedbackButton() {
       <DialogContent>
         <DialogHeader>
           <DialogTitle>피드백 보내기</DialogTitle>
-          <DialogDescription>
-            서비스갓을 더 좋게 만들 수 있도록 의견을 보내주세요.
-          </DialogDescription>
+          <DialogDescription>마키나를 더 좋게 만들 수 있도록 의견을 보내주세요.</DialogDescription>
         </DialogHeader>
 
         {submitted ? (

@@ -21,5 +21,10 @@ export {
   type MarketingInput,
   type MarketingOutput,
 } from './agents/marketing-agent.js';
+export {
+  BrandingAgent,
+  type BrandingInput,
+  type BrandingOutput,
+} from './agents/branding-agent.js';
 export { ExportAgent, type ExportInput, type ExportOutput } from './agents/export-agent.js';
 export { PricingAgent, type PricingInput, type PricingOutput } from './agents/pricing-agent.js';

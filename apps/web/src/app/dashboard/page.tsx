@@ -26,6 +26,10 @@ function getStatusBadgeClass(status: Project['status']) {
       return 'bg-slate-100 text-slate-700';
     case 'brainstorm':
       return 'bg-blue-100 text-blue-700';
+    case 'planning':
+      return 'bg-indigo-100 text-indigo-700';
+    case 'branding':
+      return 'bg-pink-100 text-pink-700';
     case 'complete':
       return 'bg-emerald-100 text-emerald-700';
     default:
@@ -39,6 +43,10 @@ function formatStatus(status: Project['status']) {
       return '초안';
     case 'brainstorm':
       return '브레인스토밍';
+    case 'planning':
+      return '서비스 기획';
+    case 'branding':
+      return '브랜딩';
     case 'product':
       return '제품 정의';
     case 'marketing':

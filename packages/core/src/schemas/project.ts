@@ -4,6 +4,8 @@ export const ProjectStatusSchema = z.enum([
   'draft',
   'brainstorm',
   'product',
+  'planning',
+  'branding',
   'marketing',
   'pricing',
   'export',

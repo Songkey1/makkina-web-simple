@@ -1,6 +1,8 @@
 import {
   BrainstormAgent,
   type BrainstormInput,
+  BrandingAgent,
+  type BrandingInput,
   MarketingAgent,
   type MarketingInput,
   PlanningAgent,
@@ -142,6 +144,43 @@ agentsRouter.post('/:id/marketing/generate', async (c) => {
       audience: body.audience,
       ...(body.differentiators ? { differentiators: body.differentiators } : {}),
       ...(body.channels ? { channels: body.channels } : {}),
+    },
+  });
+
+  await logAgentExecution(result.execution);
+
+  if (!result.success) {
+    if (isQuotaError(result.error)) {
+      return c.json(
+        { success: false, error: 'AI 요청 한도를 초과했습니다. 잠시 후 다시 시도해 주세요.' },
+        429,
+      );
+    }
+    return c.json({ success: false, error: result.error }, 500);
+  }
+
+  return c.json({ success: true, data: result.data }, 200);
+});
+
+agentsRouter.post('/:id/branding/generate', async (c) => {
+  const projectId = c.req.param('id');
+  const userId = c.get('userId');
+  const check = await verifyProjectOwnership(projectId, userId);
+
+  if ('error' in check) {
+    return c.json({ error: check.error }, check.status);
+  }
+
+  const body = await c.req.json<BrandingInput['payload']>();
+  const agent = new BrandingAgent();
+  const result = await agent.execute({
+    projectId,
+    payload: {
+      productSummary: body.productSummary,
+      targetUsers: body.targetUsers,
+      coreProblems: body.coreProblems,
+      coreFeatures: body.coreFeatures,
+      ...(body.serviceCategory ? { serviceCategory: body.serviceCategory } : {}),
     },
   });
 

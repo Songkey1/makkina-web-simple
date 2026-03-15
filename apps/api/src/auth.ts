@@ -38,5 +38,13 @@ export const auth = betterAuth({
           },
         }
       : {}),
+    ...(env.FACEBOOK_APP_ID && env.FACEBOOK_APP_SECRET
+      ? {
+          facebook: {
+            clientId: env.FACEBOOK_APP_ID,
+            clientSecret: env.FACEBOOK_APP_SECRET,
+          },
+        }
+      : {}),
   },
 });

@@ -9,9 +9,10 @@ const STEPS = [
   { label: '브레인스토밍', path: 'brainstorm', step: 1 },
   { label: '제품 정의', path: 'spec', step: 2 },
   { label: '서비스 기획', path: 'planning', step: 3 },
-  { label: '마케팅', path: 'marketing', step: 4 },
-  { label: '가격', path: 'pricing', step: 5 },
-  { label: '내보내기', path: 'export', step: 6 },
+  { label: '브랜딩', path: 'branding', step: 4 },
+  { label: '마케팅', path: 'marketing', step: 5 },
+  { label: '가격', path: 'pricing', step: 6 },
+  { label: '내보내기', path: 'export', step: 7 },
 ];
 
 export function WizardNav({ projectId }: { projectId: string }) {
@@ -19,7 +20,7 @@ export function WizardNav({ projectId }: { projectId: string }) {
   const currentIdx = STEPS.findIndex((step) => pathname.endsWith(step.path));
 
   return (
-    <nav className="flex items-center gap-1 border-b bg-white px-6 py-3">
+    <nav className="flex items-center gap-1 overflow-x-auto border-b bg-card px-6 py-3">
       {STEPS.map((step, idx) => {
         const isCompleted = idx < currentIdx;
         const isActive = idx === currentIdx;
@@ -32,7 +33,7 @@ export function WizardNav({ projectId }: { projectId: string }) {
               className={cn(
                 'flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors',
                 isActive && 'bg-primary text-primary-foreground',
-                isCompleted && 'bg-green-100 text-green-700 hover:bg-green-200',
+                isCompleted && 'bg-success/10 text-success hover:bg-success/20',
                 !isActive && !isCompleted && 'bg-muted text-muted-foreground hover:bg-muted/80',
               )}
             >
@@ -46,7 +47,7 @@ export function WizardNav({ projectId }: { projectId: string }) {
               {step.label}
             </Link>
             {idx < STEPS.length - 1 && (
-              <div className={cn('h-px w-4', isCompleted ? 'bg-green-300' : 'bg-border')} />
+              <div className={cn('h-px w-4', isCompleted ? 'bg-success/30' : 'bg-border')} />
             )}
           </div>
         );

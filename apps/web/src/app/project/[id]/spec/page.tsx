@@ -73,7 +73,7 @@ export default function SpecPage() {
       const response = await apiClient.post<{ success: boolean; data: SpecResult }>(
         `/api/projects/${projectId}/spec/generate`,
         {
-          projectName: project?.title ?? '서비스갓 프로젝트',
+          projectName: project?.title ?? '마키나 프로젝트',
           brainstormEntries: brainstormEntries.map((entry) => ({
             category: entry.category,
             text: entry.rawText,
@@ -110,7 +110,7 @@ export default function SpecPage() {
     <section className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 py-8">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-sm font-medium text-muted-foreground">Step 2 of 6</p>
+          <p className="text-sm font-medium text-muted-foreground">Step 2 of 7</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight">제품 정의</h1>
           <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
             브레인스토밍을 MVP 수준의 제품 요약, 타겟 사용자, 핵심 기능으로 압축합니다.
@@ -133,7 +133,7 @@ export default function SpecPage() {
       ) : null}
 
       <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
-        <Card className="border-slate-200">
+        <Card className="border-border">
           <CardHeader>
             <CardTitle className="text-xl">입력 데이터</CardTitle>
             <CardDescription>
@@ -159,17 +159,17 @@ export default function SpecPage() {
         </Card>
 
         {isLoading ? (
-          <Card className="border-slate-200">
+          <Card className="border-border">
             <CardContent className="flex min-h-80 items-center justify-center text-sm text-muted-foreground">
               <Loader2 className="mr-2 h-4 w-4 animate-spin" /> 불러오는 중...
             </CardContent>
           </Card>
         ) : spec ? (
           <div className="space-y-6">
-            <Card className="border-slate-200 bg-slate-950 text-slate-50">
+            <Card className="border-border bg-foreground text-background">
               <CardHeader>
-                <CardTitle className="text-xl text-slate-50">요약</CardTitle>
-                <CardDescription className="text-slate-300">
+                <CardTitle className="text-xl text-background">요약</CardTitle>
+                <CardDescription className="text-muted-foreground">
                   한 줄로 정리한 MVP 방향입니다.
                 </CardDescription>
               </CardHeader>
@@ -183,7 +183,7 @@ export default function SpecPage() {
                 const items = spec[section.key] as string[];
 
                 return (
-                  <Card key={section.key} className="border-slate-200">
+                  <Card key={section.key} className="border-border">
                     <CardHeader>
                       <CardTitle className="text-lg">{section.title}</CardTitle>
                     </CardHeader>
@@ -191,7 +191,7 @@ export default function SpecPage() {
                       {items.length === 0 ? (
                         <p className="text-sm text-muted-foreground">{section.empty}</p>
                       ) : (
-                        <ul className="space-y-2 text-sm leading-6 text-slate-700">
+                        <ul className="space-y-2 text-sm leading-6 text-card-foreground">
                           {items.map((item) => (
                             <li key={item}>- {item}</li>
                           ))}

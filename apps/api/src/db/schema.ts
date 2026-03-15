@@ -14,6 +14,8 @@ export const projectStatusEnum = pgEnum('project_status', [
   'draft',
   'brainstorm',
   'product',
+  'planning',
+  'branding',
   'marketing',
   'pricing',
   'export',
@@ -27,7 +29,13 @@ export const entryCategoryEnum = pgEnum('entry_category', [
   'risk',
   'question',
 ]);
-export const assetTypeEnum = pgEnum('asset_type', ['naming', 'onepager', 'landing', 'sns']);
+export const assetTypeEnum = pgEnum('asset_type', [
+  'naming',
+  'channel',
+  'onepager',
+  'landing',
+  'sns',
+]);
 export const pricingModelEnum = pgEnum('pricing_model', ['subscription', 'peruse', 'freemium']);
 export const exportFormatEnum = pgEnum('export_format', ['markdown', 'pdf']);
 
@@ -130,6 +138,25 @@ export const feedbacks = pgTable('feedbacks', {
   message: text('message').notNull(),
   page: varchar('page', { length: 255 }),
   createdAt: timestamp('created_at').notNull().defaultNow(),
+});
+
+export const brandIdentities = pgTable('brand_identities', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  projectId: uuid('project_id')
+    .notNull()
+    .unique()
+    .references(() => projects.id, { onDelete: 'cascade' }),
+  brandNames: jsonb('brand_names').notNull().default([]),
+  selectedName: jsonb('selected_name'),
+  tagline: text('tagline').notNull().default(''),
+  brandStory: text('brand_story').notNull().default(''),
+  toneOfVoice: jsonb('tone_of_voice').notNull().default([]),
+  colorPalette: jsonb('color_palette'),
+  typography: jsonb('typography'),
+  logoDirection: text('logo_direction').notNull().default(''),
+  brandValues: jsonb('brand_values').notNull().default([]),
+  targetEmotion: text('target_emotion').notNull().default(''),
+  generatedBy: varchar('generated_by', { length: 100 }).notNull().default(''),
 });
 
 export const planningPages = pgTable('planning_pages', {

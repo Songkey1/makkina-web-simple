@@ -1,5 +1,6 @@
 import type {
   BrainstormEntry,
+  BrandIdentity,
   MarketingAsset,
   PricingPlan,
   ProductSpec,
@@ -37,6 +38,29 @@ export interface MarketingResult {
     channelIdeas: string[];
     launchHooks: string[];
   };
+}
+
+export interface BrandingResult {
+  brandNames: Array<{ korean: string; english: string; meaning: string }>;
+  selectedName: { korean: string; english: string; meaning: string } | null;
+  tagline: string;
+  brandStory: string;
+  toneOfVoice: string[];
+  colorPalette: {
+    primary: string;
+    secondary: string;
+    accent: string;
+    background: string;
+    text: string;
+  } | null;
+  typography: {
+    heading: string;
+    body: string;
+    accent: string;
+  } | null;
+  logoDirection: string;
+  brandValues: string[];
+  targetEmotion: string;
 }
 
 export interface PricingResult {
@@ -182,6 +206,22 @@ export function extractPricingResult(plan: PricingPlan | null): PricingResult['p
   };
 }
 
+export function extractBrandingResult(data: BrandIdentity | null): BrandingResult | null {
+  if (!data) return null;
+  return {
+    brandNames: Array.isArray(data.brandNames) ? data.brandNames : [],
+    selectedName: data.selectedName ?? null,
+    tagline: data.tagline ?? '',
+    brandStory: data.brandStory ?? '',
+    toneOfVoice: Array.isArray(data.toneOfVoice) ? data.toneOfVoice : [],
+    colorPalette: data.colorPalette ?? null,
+    typography: data.typography ?? null,
+    logoDirection: data.logoDirection ?? '',
+    brandValues: Array.isArray(data.brandValues) ? data.brandValues : [],
+    targetEmotion: data.targetEmotion ?? '',
+  };
+}
+
 export function getNextMarketingVersion(assets: MarketingAsset[]): number {
   const currentVersion = assets.reduce((max, asset) => Math.max(max, asset.version), 0);
   return currentVersion + 1;
@@ -206,7 +246,7 @@ export function deriveSummary(
     .filter(Boolean)
     .slice(0, 3);
 
-  return ideas.join(' ') || `${project?.title ?? '서비스갓 프로젝트'}를 위한 초기 전략 초안`;
+  return ideas.join(' ') || `${project?.title ?? '마키나 프로젝트'}를 위한 초기 전략 초안`;
 }
 
 export function deriveAudience(
@@ -237,16 +277,17 @@ export function buildExportSections(args: {
   project: Project | null;
   brainstormEntries: BrainstormEntry[];
   spec: SpecResult['spec'] | null;
+  branding: BrandingResult | null;
   marketing: MarketingResult['strategy'] | null;
   pricing: PricingResult['pricing'] | null;
 }): ExportSection[] {
   const sections: ExportSection[] = [];
-  const { project, brainstormEntries, spec, marketing, pricing } = args;
+  const { project, brainstormEntries, spec, branding, marketing, pricing } = args;
 
   sections.push({
     title: '프로젝트 개요',
     content: [
-      `프로젝트명: ${project?.title ?? '서비스갓 프로젝트'}`,
+      `프로젝트명: ${project?.title ?? '마키나 프로젝트'}`,
       `설명: ${deriveSummary(project, spec, brainstormEntries)}`,
     ].join('\n'),
   });
@@ -271,6 +312,25 @@ export function buildExportSections(args: {
         `가정사항: ${spec.assumptions.join(', ') || '없음'}`,
       ].join('\n'),
     });
+  }
+
+  if (branding) {
+    const brandName = branding.selectedName
+      ? `${branding.selectedName.korean} (${branding.selectedName.english})`
+      : branding.brandNames[0]
+        ? `${branding.brandNames[0].korean} (${branding.brandNames[0].english})`
+        : '';
+    const parts: string[] = [];
+    if (brandName) parts.push(`브랜드명: ${brandName}`);
+    if (branding.tagline) parts.push(`태그라인: ${branding.tagline}`);
+    if (branding.brandValues.length > 0)
+      parts.push(`브랜드 가치: ${branding.brandValues.join(', ')}`);
+    if (branding.toneOfVoice.length > 0) parts.push(`톤앤매너: ${branding.toneOfVoice.join(', ')}`);
+    if (branding.logoDirection) parts.push(`로고 방향: ${branding.logoDirection}`);
+    if (branding.brandStory) parts.push(`브랜드 스토리: ${branding.brandStory}`);
+    if (parts.length > 0) {
+      sections.push({ title: '브랜드 아이덴티티', content: parts.join('\n') });
+    }
   }
 
   if (marketing) {

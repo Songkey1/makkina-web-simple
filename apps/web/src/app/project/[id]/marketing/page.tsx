@@ -112,7 +112,7 @@ export default function MarketingPage() {
           version,
         }),
         apiClient.post<MarketingAsset>(`/api/projects/${projectId}/marketing`, {
-          type: 'naming',
+          type: 'channel',
           content: response.data.strategy.channelIdeas.join('\n'),
           tone: 'distribution',
           generatedBy: 'ai',
@@ -142,7 +142,7 @@ export default function MarketingPage() {
     <section className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 py-8">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-sm font-medium text-muted-foreground">Step 4 of 6</p>
+          <p className="text-sm font-medium text-muted-foreground">Step 5 of 7</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight">마케팅 카피</h1>
           <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
             제품 정의를 바탕으로 포지셔닝, 핵심 메시지, 채널 아이디어를 한 번에 뽑아냅니다.
@@ -165,7 +165,7 @@ export default function MarketingPage() {
       ) : null}
 
       <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
-        <Card className="border-slate-200">
+        <Card className="border-border">
           <CardHeader>
             <CardTitle className="text-xl">생성 컨텍스트</CardTitle>
             <CardDescription>AI에 전달되는 제품 설명과 대상 고객입니다.</CardDescription>
@@ -181,7 +181,7 @@ export default function MarketingPage() {
                 {audience.map((segment) => (
                   <span
                     key={segment}
-                    className="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-700"
+                    className="rounded-full bg-muted px-3 py-1 text-xs text-muted-foreground"
                   >
                     {segment}
                   </span>
@@ -192,7 +192,7 @@ export default function MarketingPage() {
         </Card>
 
         {isLoading ? (
-          <Card className="border-slate-200">
+          <Card className="border-border">
             <CardContent className="flex min-h-80 items-center justify-center text-sm text-muted-foreground">
               <Loader2 className="mr-2 h-4 w-4 animate-spin" /> 불러오는 중...
             </CardContent>
@@ -214,7 +214,7 @@ export default function MarketingPage() {
                 const items = strategy[section.key] as string[];
 
                 return (
-                  <Card key={section.key} className="border-slate-200">
+                  <Card key={section.key} className="border-border">
                     <CardHeader>
                       <CardTitle className="text-lg">{section.title}</CardTitle>
                     </CardHeader>
@@ -224,7 +224,7 @@ export default function MarketingPage() {
                           아직 생성된 내용이 없습니다.
                         </p>
                       ) : (
-                        <ul className="space-y-2 text-sm leading-6 text-slate-700">
+                        <ul className="space-y-2 text-sm leading-6 text-card-foreground">
                           {items.map((item) => (
                             <li key={item}>- {item}</li>
                           ))}
@@ -247,7 +247,7 @@ export default function MarketingPage() {
 
       <div className="flex items-center justify-between">
         <Button asChild variant="outline">
-          <Link href={`/project/${projectId}/planning`}>이전</Link>
+          <Link href={`/project/${projectId}/branding`}>이전</Link>
         </Button>
         <Button asChild>
           <Link href={`/project/${projectId}/pricing`}>다음 단계</Link>
