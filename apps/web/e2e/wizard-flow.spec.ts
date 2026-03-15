@@ -62,16 +62,32 @@ async function mockWizardApi(page: Page) {
     await route.continue();
   });
 
-  await page.route('**/api/projects/test-id/marketing', async (route: Route) => {
-    await route.fulfill({ json: [] });
-  });
-
   await page.route('**/api/projects/test-id/spec', async (route: Route) => {
     await route.fulfill({
       status: 404,
       contentType: 'application/json',
       body: JSON.stringify({ error: 'Not found' }),
     });
+  });
+
+  await page.route('**/api/projects/test-id/planning', async (route: Route) => {
+    await route.fulfill({
+      status: 404,
+      contentType: 'application/json',
+      body: JSON.stringify({ error: 'Not found' }),
+    });
+  });
+
+  await page.route('**/api/projects/test-id/branding', async (route: Route) => {
+    await route.fulfill({
+      status: 404,
+      contentType: 'application/json',
+      body: JSON.stringify({ error: 'Not found' }),
+    });
+  });
+
+  await page.route('**/api/projects/test-id/marketing', async (route: Route) => {
+    await route.fulfill({ json: [] });
   });
 
   await page.route('**/api/projects/test-id/pricing', async (route: Route) => {
@@ -113,6 +129,14 @@ test.describe('wizard flow', () => {
     await page.getByRole('link', { name: '다음 단계' }).click();
     await expect(page).toHaveURL(/\/project\/test-id\/spec$/);
     await expect(page.getByRole('heading', { name: '제품 정의' })).toBeVisible();
+
+    await page.getByRole('link', { name: '다음 단계' }).click();
+    await expect(page).toHaveURL(/\/project\/test-id\/planning$/);
+    await expect(page.getByRole('heading', { name: '서비스 기획' })).toBeVisible();
+
+    await page.getByRole('link', { name: '다음 단계' }).click();
+    await expect(page).toHaveURL(/\/project\/test-id\/branding$/);
+    await expect(page.getByRole('heading', { name: '브랜딩' })).toBeVisible();
 
     await page.getByRole('link', { name: '다음 단계' }).click();
     await expect(page).toHaveURL(/\/project\/test-id\/marketing$/);
