@@ -16,7 +16,7 @@ service-god-platform/
 │   ├── api/              # Hono on Bun — REST API (not yet initialized)
 │   └── web/              # Next.js 15 App Router (not yet initialized)
 ├── packages/
-│   ├── agents/           # AI agent implementations (Claude, Gemini, GPT)
+│   ├── agents/           # AI agent implementations (OpenAI, Gemini)
 │   └── core/             # Zod schemas, shared types, utilities
 ├── docs/
 │   ├── brainstorm/       # 브레인스토밍 정리 체계 문서
@@ -49,7 +49,7 @@ service-god-platform/
 **Language:** Korean-first documentation, English code
 **Package manager:** Bun (workspaces)
 **Monorepo:** `apps/` for deployables, `packages/` for shared libs
-**AI orchestration:** Claude (주 오케스트레이터 + 구조화), OpenAI GPT (전략/가격), Gemini (크리에이티브/카피)
+**AI orchestration:** OpenAI GPT (주 오케스트레이터 + 구조화/전략), Gemini (크리에이티브/카피)
 **AI tooling:** OpenCode with oh-my-opencode plugin (v1.2.22)
 
 ## TECH STACK (MVP)
