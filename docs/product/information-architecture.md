@@ -14,8 +14,8 @@
 ├── /dashboard (대시보드 - 프로젝트 리스트)
 ├── /project/new (프로젝트 생성)
 └── /project/[id] (프로젝트 루트 - 개요)
-    ├── /brainstorm (Step 1: 브레인스토밍 - Claude)
-    ├── /spec (Step 2: 제품 정의 - Claude)
+    ├── /brainstorm (Step 1: 브레인스토밍 - OpenAI)
+    ├── /spec (Step 2: 제품 정의 - OpenAI)
     ├── /marketing (Step 3: 마케팅 카피 - Gemini)
     ├── /pricing (Step 4: 가격 설계 - GPT)
     └── /export (Step 5: 문서 내보내기 - Preview/Download)
@@ -28,8 +28,8 @@
 
 | 단계 | 프로세스 | 주요 AI 에이전트 | 결과물 |
 |:---:|:---|:---:|:---|
-| ① | **브레인스토밍** | Claude | 구조화된 아이디어 맵 |
-| ② | **제품 정의** | Claude | 기능 명세서, 사용자 스토리 |
+| ① | **브레인스토밍** | OpenAI | 구조화된 아이디어 맵 |
+| ② | **제품 정의** | OpenAI | 기능 명세서, 사용자 스토리 |
 | ③ | **마케팅 카피** | Gemini | 랜딩 페이지/SNS 카피, 원페이저 |
 | ④ | **가격 설계** | GPT | 티어별 가격 모델, 기능 배분 |
 | ⑤ | **문서 내보내기** | - | PDF/Markdown 통합 문서 |
@@ -44,7 +44,7 @@
 | 컴포넌트명 | 설명 | 주요 기능 |
 |:---|:---|:---|
 | `IdeaEditor` | Rich Text Editor | 자유 형식 아이디어 입력 (Tip: `/` 커맨드 지원) |
-| `AIStructurePanel` | 사이드바 (Claude) | 실시간 아이디어 구조화 (Tree View) |
+| `AIStructurePanel` | 사이드바 (OpenAI) | 실시간 아이디어 구조화 (Tree View) |
 | `ContextChip` | 태그/칩 | 핵심 키워드 및 타겟 사용자 태깅 |
 | `StepNavigation` | 하단 바 | 저장 및 다음 단계(제품 정의) 이동 |
 
