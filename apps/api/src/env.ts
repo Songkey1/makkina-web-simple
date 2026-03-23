@@ -9,7 +9,6 @@ const EnvSchema = z.object({
   API_HOST: z.string().default('0.0.0.0'),
   WEB_URL: z.string().url().default('http://localhost:3000'),
   TRUSTED_ORIGINS: z.string().optional(),
-  ANTHROPIC_API_KEY: z.string().min(1),
   OPENAI_API_KEY: z.string().min(1),
   GOOGLE_GENERATIVE_AI_API_KEY: z.string().min(1),
   GOOGLE_CLIENT_ID: z.preprocess((v) => (v === '' ? undefined : v), z.string().min(1).optional()),

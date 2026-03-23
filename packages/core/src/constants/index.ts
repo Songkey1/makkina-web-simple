@@ -21,8 +21,8 @@ export const AGENT_TYPES = {
 } as const;
 
 export const AI_MODELS = {
-  CLAUDE_SONNET: 'claude-sonnet-4-6',
-  CLAUDE_HAIKU: 'claude-haiku-4-5',
-  GPT: 'gpt-4o',
+  OPENAI_PRIMARY: 'gpt-5.2',
+  OPENAI_FAST: 'gpt-5-nano',
+  GPT: 'gpt-5.2',
   GEMINI: 'gemini-2.5-flash',
 } as const;
