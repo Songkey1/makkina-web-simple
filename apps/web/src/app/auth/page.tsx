@@ -167,23 +167,23 @@ export default function AuthPage() {
 
   return (
     <main className="flex min-h-screen items-center justify-center px-4">
-      <Card className="w-full max-w-md">
+      <Card className="w-full max-w-md border-border/80 bg-card/95 shadow-xl shadow-black/10 dark:shadow-black/35">
         <CardHeader className="space-y-4">
           <div className="mx-auto flex items-center gap-2.5 text-lg font-semibold">
             <MakinnaLogo size={26} />
             <span>MAKINNA</span>
           </div>
           {/* 탭 리스트 */}
-          <div className="flex rounded-lg border bg-muted p-1">
+          <div className="flex rounded-xl border border-border/70 bg-muted/70 p-1.5">
             <button
               type="button"
               onClick={() => handleTabChange('login')}
               disabled={isLoading}
               className={cn(
-                'flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
+                'flex-1 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors',
                 tab === 'login'
-                  ? 'bg-background text-foreground shadow-sm'
-                  : 'text-muted-foreground hover:text-foreground',
+                  ? 'border border-border/60 bg-card/95 text-foreground shadow-sm'
+                  : 'text-muted-foreground hover:bg-background/40 hover:text-foreground',
               )}
             >
               로그인
@@ -193,10 +193,10 @@ export default function AuthPage() {
               onClick={() => handleTabChange('signup')}
               disabled={isLoading}
               className={cn(
-                'flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
+                'flex-1 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors',
                 tab === 'signup'
-                  ? 'bg-background text-foreground shadow-sm'
-                  : 'text-muted-foreground hover:text-foreground',
+                  ? 'border border-border/60 bg-card/95 text-foreground shadow-sm'
+                  : 'text-muted-foreground hover:bg-background/40 hover:text-foreground',
               )}
             >
               회원가입
@@ -274,7 +274,7 @@ export default function AuthPage() {
             />
             {tab === 'login' ? (
               <div className="flex items-center gap-4">
-                <label className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                <label className="flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground">
                   <input
                     type="checkbox"
                     checked={rememberEmail}
@@ -283,7 +283,7 @@ export default function AuthPage() {
                   />
                   아이디 저장
                 </label>
-                <label className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                <label className="flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground">
                   <input
                     type="checkbox"
                     checked={rememberPassword}
@@ -294,7 +294,11 @@ export default function AuthPage() {
                 </label>
               </div>
             ) : null}
-            {error ? <p className="text-center text-sm text-destructive">{error}</p> : null}
+            {error ? (
+              <p className="rounded-lg border border-destructive/25 bg-destructive/10 px-3 py-2 text-center text-sm text-destructive">
+                {error}
+              </p>
+            ) : null}
           </CardContent>
           <CardFooter className="flex flex-col gap-3">
             <Button className="w-full" type="submit" disabled={isLoading || isSocialLoading}>
@@ -311,10 +315,10 @@ export default function AuthPage() {
             </Button>
             <div className="relative w-full">
               <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t" />
+                <span className="w-full border-t border-border/70" />
               </div>
               <div className="relative flex justify-center text-xs">
-                <span className="bg-background px-2 text-muted-foreground">또는</span>
+                <span className="bg-card px-2 text-muted-foreground">또는</span>
               </div>
             </div>
             <Button
