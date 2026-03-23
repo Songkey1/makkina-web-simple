@@ -1,4 +1,4 @@
-import { google } from '@ai-sdk/google';
+import { openai } from '@ai-sdk/openai';
 import { AGENT_TYPES, AI_MODELS } from '@service-god/core';
 import { BaseAgent } from '../base-agent.js';
 import type { AgentInput, AgentOutput } from '../types.js';
@@ -60,7 +60,7 @@ export class PricingAgent extends BaseAgent<PricingInput, PricingOutput> {
 
   constructor() {
     super({
-      model: AI_MODELS.GEMINI,
+      model: AI_MODELS.GPT,
       systemPrompt: `You design pragmatic SaaS pricing for early-stage products.
 Recommend clear pricing tiers, packaging, and rationale for an MVP launch.
 
@@ -100,7 +100,7 @@ ${
 }`;
 
     try {
-      const model = google(AI_MODELS.GEMINI);
+      const model = openai(AI_MODELS.GPT);
       const result = await this.callLLM(userPrompt, model);
 
       let parsedData: PricingOutput;

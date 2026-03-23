@@ -7,7 +7,7 @@ vi.mock('@service-god/core', () => ({
     BRAINSTORM: 'brainstorm-agent',
   },
   AI_MODELS: {
-    GEMINI: 'gemini-2.5-flash',
+    GPT: 'gpt-5.2',
   },
 }));
 
@@ -117,7 +117,7 @@ describe('BrainstormAgent', () => {
               "An AI tool that turns notes into product plans",
             ],
           },
-          "model": "gemini-2.5-flash",
+          "model": "gpt-5.2",
           "output": {
             "structured": [
               {
@@ -158,7 +158,7 @@ describe('BrainstormAgent', () => {
     expect(result.error).toContain('JSON parsing failed');
     expect(result.execution.projectId).toBe('project-brainstorm');
     expect(result.execution.agentType).toBe('brainstorm-agent');
-    expect(result.execution.model).toBe('gemini-2.5-flash');
+    expect(result.execution.model).toBe('gpt-5.2');
     expect(result.execution.output).toEqual({ structured: [] });
   });
 

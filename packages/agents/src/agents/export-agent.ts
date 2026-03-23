@@ -1,4 +1,4 @@
-import { google } from '@ai-sdk/google';
+import { openai } from '@ai-sdk/openai';
 import { AGENT_TYPES, AI_MODELS } from '@service-god/core';
 import { BaseAgent } from '../base-agent.js';
 import type { AgentInput, AgentOutput } from '../types.js';
@@ -40,7 +40,7 @@ export class ExportAgent extends BaseAgent<ExportInput, ExportOutput> {
 
   constructor() {
     super({
-      model: AI_MODELS.GEMINI,
+      model: AI_MODELS.GPT,
       systemPrompt: `You format structured startup planning outputs into a polished export artifact.
 Preserve key details while adapting the content to the requested output format.
 
@@ -78,7 +78,7 @@ ${formatInstructions}
 }`;
 
     try {
-      const model = google(AI_MODELS.GEMINI);
+      const model = openai(AI_MODELS.GPT);
       const result = await this.callLLM(userPrompt, model);
 
       let parsedData: ExportOutput;

@@ -7,7 +7,7 @@ vi.mock('@service-god/core', () => ({
     PRODUCT_SPEC: 'product-spec-agent',
   },
   AI_MODELS: {
-    GEMINI: 'gemini-2.5-flash',
+    GPT: 'gpt-5.2',
   },
 }));
 
@@ -123,7 +123,7 @@ describe('ProductSpecAgent', () => {
             ],
             "projectName": "ServiceGod",
           },
-          "model": "gemini-2.5-flash",
+          "model": "gpt-5.2",
           "output": {
             "spec": {
               "assumptions": [
@@ -176,6 +176,6 @@ describe('ProductSpecAgent', () => {
     expect(result.error).toContain('JSON parsing failed');
     expect(result.execution.projectId).toBe('project-product-spec');
     expect(result.execution.agentType).toBe('product-spec-agent');
-    expect(result.execution.model).toBe('gemini-2.5-flash');
+    expect(result.execution.model).toBe('gpt-5.2');
   });
 });
