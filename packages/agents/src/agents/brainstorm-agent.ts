@@ -1,4 +1,4 @@
-import { google } from '@ai-sdk/google';
+import { openai } from '@ai-sdk/openai';
 import { AGENT_TYPES, AI_MODELS } from '@service-god/core';
 import { BaseAgent } from '../base-agent.js';
 import type { AgentInput, AgentOutput } from '../types.js';
@@ -27,7 +27,7 @@ export class BrainstormAgent extends BaseAgent<BrainstormInput, BrainstormOutput
 
   constructor() {
     super({
-      model: AI_MODELS.GEMINI,
+      model: AI_MODELS.GPT,
       systemPrompt: `당신은 서비스 아이디어를 구조화하는 전문가입니다.
 사용자의 자유로운 브레인스토밍 텍스트를 분석하여 다음 카테고리로 분류하세요:
 - idea: 핵심 아이디어
@@ -69,7 +69,7 @@ ${
 }`;
 
     try {
-      const model = google(AI_MODELS.GEMINI);
+      const model = openai(AI_MODELS.GPT);
       const result = await this.callLLM(userPrompt, model);
 
       let parsedData: BrainstormOutput;

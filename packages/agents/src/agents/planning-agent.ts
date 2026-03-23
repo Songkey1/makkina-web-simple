@@ -1,4 +1,4 @@
-import { google } from '@ai-sdk/google';
+import { openai } from '@ai-sdk/openai';
 import { AGENT_TYPES, AI_MODELS } from '@service-god/core';
 import { BaseAgent } from '../base-agent.js';
 import type { AgentInput, AgentOutput } from '../types.js';
@@ -35,7 +35,7 @@ export class PlanningAgent extends BaseAgent<PlanningInput, PlanningOutput> {
 
   constructor() {
     super({
-      model: AI_MODELS.GEMINI,
+      model: AI_MODELS.GPT,
       temperature: 0.2,
       systemPrompt: `You are a product planning expert. Given a product summary, target users, and core features, generate a comprehensive list of UI pages for the service.
 
@@ -110,7 +110,7 @@ ${input.payload.serviceType ? `서비스 유형: ${input.payload.serviceType}` :
     ] as const;
 
     try {
-      const model = google(AI_MODELS.GEMINI);
+      const model = openai(AI_MODELS.GPT);
       const result = await this.callLLM(userPrompt, model);
 
       let parsedData: PlanningOutput;

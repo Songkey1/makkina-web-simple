@@ -1,4 +1,4 @@
-import { google } from '@ai-sdk/google';
+import { openai } from '@ai-sdk/openai';
 import { AGENT_TYPES, AI_MODELS } from '@service-god/core';
 import { BaseAgent } from '../base-agent.js';
 import type { AgentInput, AgentOutput } from '../types.js';
@@ -76,7 +76,7 @@ export class BrandingAgent extends BaseAgent<BrandingInput, BrandingOutput> {
 
   constructor() {
     super({
-      model: AI_MODELS.GEMINI,
+      model: AI_MODELS.GPT,
       systemPrompt: `You are a brand identity strategist specializing in Korean startup brands.
 Generate a complete brand identity for the given product.
 Brand names MUST include both Korean and English versions.
@@ -117,7 +117,7 @@ ${input.payload.serviceCategory ? `Service category:\n${input.payload.serviceCat
 }`;
 
     try {
-      const model = google(AI_MODELS.GEMINI);
+      const model = openai(AI_MODELS.GPT);
       const result = await this.callLLM(userPrompt, model);
 
       let parsedData: BrandingOutput;
