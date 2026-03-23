@@ -23,17 +23,17 @@ import { useEffect, useState } from 'react';
 function getStatusBadgeClass(status: Project['status']) {
   switch (status) {
     case 'draft':
-      return 'bg-slate-100 text-slate-700';
+      return 'border-border/80 bg-secondary text-secondary-foreground';
     case 'brainstorm':
-      return 'bg-blue-100 text-blue-700';
+      return 'bg-primary/10 text-primary';
     case 'planning':
-      return 'bg-emerald-100 text-emerald-700';
+      return 'bg-accent/10 text-accent';
     case 'branding':
-      return 'bg-pink-100 text-pink-700';
+      return 'border-border/80 bg-card/80 text-card-foreground';
     case 'complete':
-      return 'bg-emerald-100 text-emerald-700';
+      return 'bg-accent/10 text-accent';
     default:
-      return 'bg-emerald-100 text-emerald-700';
+      return 'bg-accent/10 text-accent';
   }
 }
 
@@ -67,7 +67,7 @@ function ProjectCard({ project }: { project: Project }) {
 
   return (
     <Card
-      className="cursor-pointer transition-colors hover:border-primary/60"
+      className="cursor-pointer border-border/80 transition-colors hover:border-primary/50 hover:bg-card/95"
       onClick={() => router.push(`/project/${project.id}`)}
     >
       <CardHeader className="space-y-3">
@@ -163,7 +163,11 @@ function CreateProjectDialog({ onCreated }: { onCreated: (project: Project) => v
             placeholder="설명 (선택)"
             value={description}
           />
-          {error ? <p className="text-sm text-destructive">{error}</p> : null}
+          {error ? (
+            <p className="rounded-lg border border-destructive/25 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+              {error}
+            </p>
+          ) : null}
         </div>
         <DialogFooter>
           <Button onClick={handleCreate} disabled={isSubmitting || !title.trim()}>
@@ -178,7 +182,7 @@ function CreateProjectDialog({ onCreated }: { onCreated: (project: Project) => v
 
 function EmptyState({ onCreated }: { onCreated: (project: Project) => void }) {
   return (
-    <Card className="border-dashed">
+    <Card className="border-dashed border-border/80 bg-card/70">
       <CardHeader>
         <CardTitle>아직 프로젝트가 없습니다</CardTitle>
         <CardDescription>새 프로젝트를 만들어 첫 브레인스토밍을 시작해보세요.</CardDescription>

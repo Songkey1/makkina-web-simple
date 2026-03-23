@@ -202,7 +202,7 @@ export default function SettingsPage() {
       </div>
 
       <div className="space-y-6">
-        <Card>
+        <Card className="border-border/80 bg-card/95 shadow-lg shadow-black/5 dark:shadow-black/20">
           <CardHeader>
             <CardTitle>프로필</CardTitle>
             <CardDescription>이름을 수정하고 현재 로그인된 이메일을 확인합니다.</CardDescription>
@@ -229,7 +229,7 @@ export default function SettingsPage() {
 
                 <div className="space-y-2">
                   <p className="text-sm font-medium">이메일</p>
-                  <div className="rounded-md border bg-muted/40 px-3 py-2 text-sm text-foreground">
+                  <div className="rounded-lg border border-border/70 bg-muted/60 px-3 py-2 text-sm text-foreground">
                     {sessionUser?.email ?? '-'}
                   </div>
                   <p className="text-xs text-muted-foreground">
@@ -237,10 +237,20 @@ export default function SettingsPage() {
                   </p>
                 </div>
 
-                {sessionError ? <p className="text-sm text-destructive">{sessionError}</p> : null}
-                {profileError ? <p className="text-sm text-destructive">{profileError}</p> : null}
+                {sessionError ? (
+                  <p className="rounded-lg border border-destructive/25 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+                    {sessionError}
+                  </p>
+                ) : null}
+                {profileError ? (
+                  <p className="rounded-lg border border-destructive/25 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+                    {profileError}
+                  </p>
+                ) : null}
                 {profileSuccess ? (
-                  <p className="text-sm text-emerald-600">{profileSuccess}</p>
+                  <p className="rounded-lg border border-primary/20 bg-primary/10 px-3 py-2 text-sm text-primary">
+                    {profileSuccess}
+                  </p>
                 ) : null}
 
                 <Button disabled={!sessionUser || isSavingProfile || !name.trim()} type="submit">
@@ -254,7 +264,7 @@ export default function SettingsPage() {
 
         <hr className="border-border" />
 
-        <Card>
+        <Card className="border-border/80 bg-card/95 shadow-lg shadow-black/5 dark:shadow-black/20">
           <CardHeader>
             <CardTitle>테마</CardTitle>
             <CardDescription>화면 테마를 선택하세요.</CardDescription>
@@ -273,10 +283,10 @@ export default function SettingsPage() {
                       key={option.value}
                       type="button"
                       onClick={() => setTheme(option.value)}
-                      className={`flex items-center gap-2 rounded-lg border px-4 py-2 text-sm transition-colors ${
+                      className={`flex items-center gap-2 rounded-xl border px-4 py-2 text-sm transition-colors ${
                         theme === option.value
-                          ? 'border-primary bg-primary/5 text-primary'
-                          : 'border-border text-muted-foreground hover:border-primary/50'
+                          ? 'border-primary/40 bg-primary/10 text-primary shadow-sm'
+                          : 'border-border/80 bg-muted/35 text-muted-foreground hover:border-primary/30 hover:bg-background/40 hover:text-foreground'
                       }`}
                     >
                       <Icon className="h-4 w-4" />
@@ -293,7 +303,7 @@ export default function SettingsPage() {
 
         <hr className="border-border" />
 
-        <Card>
+        <Card className="border-border/80 bg-card/95 shadow-lg shadow-black/5 dark:shadow-black/20">
           <CardHeader>
             <CardTitle>비밀번호 변경</CardTitle>
             <CardDescription>계정 보안을 위해 새로운 비밀번호로 갱신하세요.</CardDescription>
@@ -344,9 +354,15 @@ export default function SettingsPage() {
                 />
               </div>
 
-              {passwordError ? <p className="text-sm text-destructive">{passwordError}</p> : null}
+              {passwordError ? (
+                <p className="rounded-lg border border-destructive/25 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+                  {passwordError}
+                </p>
+              ) : null}
               {passwordSuccess ? (
-                <p className="text-sm text-emerald-600">{passwordSuccess}</p>
+                <p className="rounded-lg border border-primary/20 bg-primary/10 px-3 py-2 text-sm text-primary">
+                  {passwordSuccess}
+                </p>
               ) : null}
 
               <Button disabled={isChangingPassword} type="submit">
@@ -359,7 +375,7 @@ export default function SettingsPage() {
 
         <hr className="border-border" />
 
-        <Card>
+        <Card className="border-border/80 bg-card/95 shadow-lg shadow-black/5 dark:shadow-black/20">
           <CardHeader>
             <div className="flex items-center gap-2">
               <CardTitle>플랜 정보</CardTitle>
@@ -382,7 +398,7 @@ export default function SettingsPage() {
 
         <hr className="border-border" />
 
-        <Card>
+        <Card className="border-border/80 bg-card/95 shadow-lg shadow-black/5 dark:shadow-black/20">
           <CardHeader>
             <CardTitle>계정</CardTitle>
             <CardDescription>세션 종료와 계정 관련 작업을 관리합니다.</CardDescription>
@@ -402,7 +418,11 @@ export default function SettingsPage() {
             </div>
 
             <p className="text-xs text-muted-foreground">계정 탈퇴 기능은 준비 중입니다.</p>
-            {accountError ? <p className="text-sm text-destructive">{accountError}</p> : null}
+            {accountError ? (
+              <p className="rounded-lg border border-destructive/25 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+                {accountError}
+              </p>
+            ) : null}
           </CardContent>
         </Card>
       </div>
