@@ -67,7 +67,10 @@ export function FeedbackButton() {
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
-        <Button className="fixed bottom-6 right-6 z-50 rounded-full shadow-lg" variant="default">
+        <Button
+          className="fixed bottom-6 right-6 z-50 rounded-full shadow-xl shadow-black/10 dark:shadow-black/35"
+          variant="default"
+        >
           <MessageSquare className="h-4 w-4" />
           피드백
         </Button>
@@ -79,7 +82,7 @@ export function FeedbackButton() {
         </DialogHeader>
 
         {submitted ? (
-          <div className="flex items-center gap-3 rounded-lg bg-muted/50 px-4 py-6 text-sm font-medium">
+          <div className="flex items-center gap-3 rounded-xl border border-border/80 bg-muted/65 px-4 py-5 text-sm font-medium text-foreground">
             <CheckCircle className="h-5 w-5 text-primary" />
             감사합니다! 소중한 의견을 받았습니다.
           </div>
@@ -91,7 +94,11 @@ export function FeedbackButton() {
               value={feedback}
               onChange={(event) => setFeedback(event.target.value)}
             />
-            {error ? <p className="text-sm text-destructive">{error}</p> : null}
+            {error ? (
+              <p className="rounded-lg border border-destructive/25 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+                {error}
+              </p>
+            ) : null}
             <DialogFooter>
               <Button disabled={feedback.trim() === '' || isSubmitting} onClick={handleSubmit}>
                 {isSubmitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
