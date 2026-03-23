@@ -25,9 +25,9 @@ export default function GlobalError({
 
   return (
     <div className="flex min-h-screen items-center justify-center px-6 py-16">
-      <Card className="w-full max-w-xl border-rose-200 shadow-lg">
+      <Card className="w-full max-w-xl border-destructive/25 shadow-lg shadow-black/10 dark:shadow-black/35">
         <CardHeader className="space-y-4 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose-100 text-rose-600">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-destructive/10 text-destructive">
             <AlertCircle className="h-6 w-6" />
           </div>
           <div className="space-y-2">
@@ -38,7 +38,7 @@ export default function GlobalError({
           </div>
         </CardHeader>
         <CardContent>
-          <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+          <div className="rounded-lg border border-destructive/20 bg-destructive/10 px-4 py-3 text-sm text-destructive">
             {error.message || '알 수 없는 오류가 발생했습니다.'}
           </div>
         </CardContent>
