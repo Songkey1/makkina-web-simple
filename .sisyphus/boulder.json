@@ -1,7 +1,23 @@
 {
-  "active_plan": "/Users/eren/projects/service-god-platform/.sisyphus/plans/phase0-setup.md",
-  "started_at": "2026-03-09T14:21:19.812Z",
-  "session_ids": ["ses_32d1e55a8ffeJuf83FNkmlq5xS"],
-  "plan_name": "phase0-setup",
-  "worktree_path": "/Users/eren/projects/service-god-platform"
+  "active_plan": "/Users/eren/workspace/service-god-platform/.sisyphus/plans/theme-light-dark-consistency.md",
+  "started_at": "2026-03-22T06:36:59.468Z",
+  "session_ids": [
+    "ses_2ec372bfbffe8z4wOqzUmEIxeZ",
+    "ses_2ebbb4ca6ffe7yiEeiz4vTI8Gd",
+    "ses_2ebbb4becffe5fbdRvUZ6oblij",
+    "ses_2eb9e7e18ffe3GR63wb4pjScVJ",
+    "ses_2eb822997ffenonag6hmB2S3NG",
+    "ses_2eb78d9b8ffekcX7RUR1r0TYXO",
+    "ses_2eb4a3bcaffetgOyssgtcKMTe0",
+    "ses_2eb40a878ffeKNs5gcDUroQr82",
+    "ses_2eb40a960ffeTGbiBvNuFcgymH",
+    "ses_2eb40a870ffekG7QorLe1DWHrl",
+    "ses_2eb40a9d7ffejsTdKgDNtr7l6E",
+    "ses_2eb1eda06ffeF1O6xDrxrDFMY0",
+    "ses_2eb1ed9a1ffeXxmk88XY04JiQ7",
+    "ses_2eb186208ffeDs750AJSa5mp2f",
+    "ses_2eb18625bffenoU3qmqZXXhkyt"
+  ],
+  "plan_name": "theme-light-dark-consistency",
+  "agent": "atlas"
 }
