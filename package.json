@@ -6,6 +6,7 @@
     "dev": "concurrently \"bun run --filter @service-god/api dev\" \"bun run --filter @service-god/web dev\"",
     "build": "bun run --filter '*' build",
     "test": "bun scripts/run-test.mjs",
+    "test:e2e:cli": "PLAYWRIGHT_BASE_URL=http://localhost:3000 bun run --filter @service-god/web test:e2e",
     "test:watch": "vitest",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",

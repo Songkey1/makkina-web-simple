@@ -21,7 +21,7 @@
 
 - [Bun](https://bun.sh) 1.0+
 - [Docker](https://docker.com) (로컬 PostgreSQL용)
-- AI API 키 3개 (Anthropic, OpenAI, Google)
+- AI API 키 2개 (OpenAI, Google)
 
 ### 1단계 — 의존성 설치
 
@@ -49,7 +49,6 @@ BETTER_AUTH_SECRET=change-me-in-production-min-32-chars  # 32자 이상 임의 �
 BETTER_AUTH_URL=http://localhost:3000
 
 # AI API 키 (필수)
-ANTHROPIC_API_KEY=sk-ant-...     # console.anthropic.com
 OPENAI_API_KEY=sk-...            # platform.openai.com/api-keys
 GOOGLE_GENERATIVE_AI_API_KEY=AIza...  # aistudio.google.com/app/apikey
 
@@ -116,7 +115,7 @@ bun run db:studio      # Drizzle Studio (DB 시각화)
 E2E 테스트 (개발 서버가 실행 중이어야 함):
 
 ```bash
-cd apps/web && bun run test:e2e
+bun run test:e2e:cli
 ```
 
 ---
@@ -145,7 +144,6 @@ cd apps/web && bun run test:e2e
 | `WEB_URL` | Vercel 배포 후 URL (배포 전엔 임시값 입력) |
 | `BETTER_AUTH_SECRET` | `openssl rand -base64 32` 결과값 |
 | `BETTER_AUTH_URL` | Vercel URL (WEB_URL과 동일) |
-| `ANTHROPIC_API_KEY` | Anthropic API 키 |
 | `OPENAI_API_KEY` | OpenAI API 키 |
 | `GOOGLE_GENERATIVE_AI_API_KEY` | Google AI API 키 |
 | `API_PORT` | `3001` |
@@ -193,8 +191,7 @@ open https://YOUR-VERCEL-URL
 
 | 서비스 | 발급 URL |
 |--------|----------|
-| Anthropic (Claude) | https://console.anthropic.com |
-| OpenAI (GPT-4o) | https://platform.openai.com/api-keys |
+| OpenAI (GPT-5.2) | https://platform.openai.com/api-keys |
 | Google AI (Gemini) | https://aistudio.google.com/app/apikey |
 
 ### BETTER_AUTH_SECRET 생성
@@ -211,7 +208,7 @@ openssl rand -base64 32
 |--------|------|
 | 프론트엔드 | Next.js 15 (App Router), Tailwind CSS, shadcn/ui, Zustand |
 | 백엔드 | Hono on Bun, Drizzle ORM, PostgreSQL, Better Auth |
-| AI | Vercel AI SDK — Claude (브레인스토밍/스펙), GPT-4o (가격 전략), Gemini (마케팅 카피) |
+| AI | Vercel AI SDK — OpenAI (GPT-5.2), Gemini |
 | 공유 패키지 | `@service-god/core` (Zod 스키마), `@service-god/agents` (AI 에이전트) |
 | CI/CD | Biome (lint), Vitest (단위 테스트), Playwright (E2E), GitHub Actions |
 | 배포 | Vercel (web) + Railway (api) + Supabase (PostgreSQL) |
@@ -227,7 +224,7 @@ service-god-platform/
 │   └── web/          # Next.js 15 App Router (port 3000)
 ├── packages/
 │   ├── core/         # 공유 Zod 스키마, TypeScript 타입, 상수
-│   └── agents/       # AI 에이전트 구현체 (Claude, GPT, Gemini)
+│   └── agents/       # AI 에이전트 구현체 (OpenAI, Gemini)
 ├── docs/             # 기획/설계 문서
 └── ops/              # 운영 관련 문서
 ```
@@ -242,7 +239,7 @@ service-god-platform/
 |-------|------|------|
 | 0 | 모노레포 스캐폴딩, TypeScript, Biome, Vitest, CI | ✅ |
 | 1 | 백엔드 CRUD API (프로젝트, 브레인스토밍, 스펙, 마케팅, 가격, 내보내기) | ✅ |
-| 2 | AI 에이전트 (Claude Sonnet, GPT-4o, Gemini) | ✅ |
+| 2 | AI 에이전트 (OpenAI, Gemini) | ✅ |
 | 3 | 프론트엔드 UI (Next.js 15 + shadcn/ui + 5단계 위저드) | ✅ |
 | 4 | 통합 & QA (에러 바운더리, Vitest 스냅샷, Playwright E2E) | ✅ |
 | 5 | 소프트 런칭 (랜딩 페이지, 얼리억세스 폼, 피드백 버튼) | ✅ |
