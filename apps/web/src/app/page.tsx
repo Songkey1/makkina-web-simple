@@ -1,7 +1,17 @@
 'use client';
 
 import { MakinnaLogo } from '@/components/MakinnaLogo';
-import { Button } from '@/components/ui/button';
+import {
+  AnimatePresence,
+  type MotionStyle,
+  animate,
+  motion,
+  useInView,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import {
   ArrowRight,
   Brain,
@@ -16,24 +26,24 @@ import {
   Zap,
 } from 'lucide-react';
 import Link from 'next/link';
-import { useState, useRef, useEffect } from 'react';
-import {
-  motion,
-  AnimatePresence,
-  useInView,
-  useScroll,
-  useTransform,
-  useMotionValue,
-  useSpring,
-  animate,
-} from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 
 const ACCENT = '#10B981';
 
 const steps = [
-  { number: '01', title: '브레인스토밍', desc: '자유 텍스트를 AI가 7개 카테고리로 구조화합니다.', icon: Brain },
+  {
+    number: '01',
+    title: '브레인스토밍',
+    desc: '자유 텍스트를 AI가 7개 카테고리로 구조화합니다.',
+    icon: Brain,
+  },
   { number: '02', title: '제품 정의', desc: '기능 목록과 MVP 범위를 설계합니다.', icon: Layers },
-  { number: '03', title: '서비스 기획', desc: '화면 구조와 사용자 흐름을 기획합니다.', icon: PenTool },
+  {
+    number: '03',
+    title: '서비스 기획',
+    desc: '화면 구조와 사용자 흐름을 기획합니다.',
+    icon: PenTool,
+  },
   { number: '04', title: '브랜딩', desc: '브랜드 이름, 톤, 컬러를 생성합니다.', icon: Palette },
   { number: '05', title: '마케팅', desc: '포지셔닝과 채널 전략을 수립합니다.', icon: TrendingUp },
   { number: '06', title: '가격 설계', desc: '가격 모델과 티어를 구성합니다.', icon: FileText },
@@ -44,7 +54,7 @@ const services = [
   {
     label: 'AI 구조화',
     title: '브레인스토밍',
-    desc: '머릿속 아이디어를 자유롭게 입력하면, Claude AI가 핵심 아이디어, 타겟 고객, 차별점 등 7개 카테고리로 자동 정리합니다.',
+    desc: '머릿속 아이디어를 자유롭게 입력하면, OpenAI가 핵심 아이디어, 타겟 고객, 차별점 등 7개 카테고리로 자동 정리합니다.',
     icon: Brain,
   },
   {
@@ -74,11 +84,11 @@ const faqs = [
   },
   {
     q: '어떤 AI가 사용되나요?',
-    a: 'Claude(구조화·기획), Gemini(크리에이티브·브랜딩), GPT(전략·가격 설계) 3종의 AI가 각 단계에 최적화되어 배정됩니다.',
+    a: 'OpenAI(구조화·기획·전략)와 Gemini(크리에이티브·브랜딩)가 각 단계에 최적화되어 배정됩니다.',
   },
   {
     q: '기획 완성까지 얼마나 걸리나요?',
-    a: '평균 5분 내에 7단계 전체를 완료할 수 있습니다. 각 단계에서 AI가 초안을 생성하고, 사용자가 검토·수정하는 방식입니다.',
+    a: '평균 20분 내에 7단계 전체를 완료할 수 있습니다. 각 단계에서 AI가 초안을 생성하고, 사용자가 검토·수정하는 방식입니다.',
   },
   {
     q: '무료로 사용할 수 있나요?',
@@ -210,12 +220,18 @@ function TiltCard({ children, className = '' }: { children: React.ReactNode; cla
     y.set(0);
   }
 
+  const tiltStyle: MotionStyle = {
+    rotateX,
+    rotateY,
+    transformStyle: 'preserve-3d',
+  };
+
   return (
     <motion.div
       ref={ref}
       onMouseMove={handleMouse}
       onMouseLeave={handleLeave}
-      style={{ rotateX, rotateY, transformStyle: 'preserve-3d' } as any}
+      style={tiltStyle}
       whileHover={{ scale: 1.02 }}
       className={className}
     >
@@ -263,7 +279,10 @@ export default function HomePage() {
   const orbScale = useTransform(scrollYProgress, [0, 0.2], [1, 1.5]);
 
   return (
-    <div className="min-h-screen bg-[#0A0A0A] text-white" style={{ fontFamily: 'var(--font-body), sans-serif' }}>
+    <div
+      className="min-h-screen bg-[#0A0A0A] text-white"
+      style={{ fontFamily: 'var(--font-body), sans-serif' }}
+    >
       {/* ─── Nav ─── */}
       <header className="sticky top-0 z-50 border-b border-white/5 bg-[#0A0A0A]/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
@@ -283,7 +302,10 @@ export default function HomePage() {
             </a>
           </nav>
           <div className="flex items-center gap-3">
-            <Link href="/auth" className="hidden text-sm text-white/70 transition-colors hover:text-white md:block">
+            <Link
+              href="/auth"
+              className="hidden text-sm text-white/70 transition-colors hover:text-white md:block"
+            >
               로그인
             </Link>
             <Link
@@ -344,8 +366,8 @@ export default function HomePage() {
               transition={{ duration: 0.5, delay: 0.6 }}
               className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/70 md:text-lg"
             >
-              아이디어를 체계적인 서비스 기획으로 전환하는 AI 플랫폼.
-              브레인스토밍부터 브랜딩, 마케팅, 가격 설계까지 — 7단계 워크플로우로 한 번에 완성합니다.
+              아이디어를 체계적인 서비스 기획으로 전환하는 AI 플랫폼. 브레인스토밍부터 브랜딩,
+              마케팅, 가격 설계까지 — 7단계 워크플로우로 한 번에 완성합니다.
             </motion.p>
 
             {/* CTA Buttons */}
@@ -365,14 +387,16 @@ export default function HomePage() {
               </Link>
               <span className="text-sm text-white/35">신용카드 불필요</span>
             </motion.div>
-
           </div>
 
           {/* Scroll Indicator */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1, y: [0, 8, 0] }}
-            transition={{ opacity: { delay: 1.2, duration: 0.5 }, y: { duration: 2, repeat: Infinity } }}
+            transition={{
+              opacity: { delay: 1.2, duration: 0.5 },
+              y: { duration: 2, repeat: Number.POSITIVE_INFINITY },
+            }}
             className="mt-16 flex flex-col items-center gap-2"
           >
             <span className="text-xs text-white/50 tracking-widest uppercase">Scroll</span>
@@ -383,14 +407,23 @@ export default function HomePage() {
         {/* ─── Marquee ─── */}
         <section className="border-y border-white/5 py-5">
           <Marquee>
-            {['AI 서비스 기획', '브레인스토밍', '제품 정의', '브랜딩', '마케팅', '가격 설계', '문서 내보내기'].map(
-              (t) => (
-                <span key={t} className="flex items-center gap-8 text-xl font-bold uppercase tracking-wide text-white/10">
-                  {t}
-                  <span style={{ color: ACCENT }}>✦</span>
-                </span>
-              ),
-            )}
+            {[
+              'AI 서비스 기획',
+              '브레인스토밍',
+              '제품 정의',
+              '브랜딩',
+              '마케팅',
+              '가격 설계',
+              '문서 내보내기',
+            ].map((t) => (
+              <span
+                key={t}
+                className="flex items-center gap-8 text-xl font-bold uppercase tracking-wide text-white/10"
+              >
+                {t}
+                <span style={{ color: ACCENT }}>✦</span>
+              </span>
+            ))}
           </Marquee>
         </section>
 
@@ -400,11 +433,14 @@ export default function HomePage() {
             <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-12 md:gap-20">
               {[
                 { value: 7, suffix: '단계', label: 'AI 워크플로우' },
-                { value: 3, suffix: '종 AI', label: 'Claude · Gemini · GPT' },
-                { value: 5, suffix: '분', label: '평균 기획 완성 시간' },
+                { value: 2, suffix: '종 AI', label: 'OpenAI · Gemini' },
+                { value: 20, suffix: '분', label: '평균 기획 완성 시간' },
               ].map(({ value, suffix, label }) => (
                 <div key={label} className="text-center">
-                  <p className="font-heading text-3xl font-bold md:text-4xl" style={{ color: ACCENT }}>
+                  <p
+                    className="font-heading text-3xl font-bold md:text-4xl"
+                    style={{ color: ACCENT }}
+                  >
                     <Counter value={value} suffix={suffix} />
                   </p>
                   <p className="mt-2 text-sm text-white/60">{label}</p>
@@ -419,7 +455,10 @@ export default function HomePage() {
           <div className="mx-auto max-w-6xl">
             <ScrollReveal>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.25em]" style={{ color: ACCENT }}>
+                <p
+                  className="text-xs font-semibold uppercase tracking-[0.25em]"
+                  style={{ color: ACCENT }}
+                >
                   Our Solutions
                 </p>
                 <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight md:text-5xl">
@@ -440,7 +479,9 @@ export default function HomePage() {
                       >
                         <Icon className="h-5 w-5" />
                       </div>
-                      <span className="text-xs font-medium uppercase tracking-widest text-white/50">{label}</span>
+                      <span className="text-xs font-medium uppercase tracking-widest text-white/50">
+                        {label}
+                      </span>
                     </div>
                     <h3 className="mt-6 text-xl font-bold">{title}</h3>
                     <p className="mt-3 text-[15px] leading-relaxed text-white/70">{desc}</p>
@@ -456,7 +497,10 @@ export default function HomePage() {
           <div className="mx-auto max-w-6xl">
             <ScrollReveal>
               <div className="text-center">
-                <p className="text-xs font-semibold uppercase tracking-[0.25em]" style={{ color: ACCENT }}>
+                <p
+                  className="text-xs font-semibold uppercase tracking-[0.25em]"
+                  style={{ color: ACCENT }}
+                >
                   Workflow
                 </p>
                 <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight md:text-4xl">
@@ -466,7 +510,11 @@ export default function HomePage() {
             </ScrollReveal>
             <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {steps.slice(0, 4).map(({ number, title, desc, icon: Icon }, i) => (
-                <ScrollReveal key={number} delay={i * 0.08} direction={i % 2 === 0 ? 'left' : 'right'}>
+                <ScrollReveal
+                  key={number}
+                  delay={i * 0.08}
+                  direction={i % 2 === 0 ? 'left' : 'right'}
+                >
                   <div className="rounded-xl border border-white/5 bg-white/[0.02] p-6 hover:border-white/10 transition-colors">
                     <div className="flex items-center justify-between">
                       <span
@@ -485,7 +533,11 @@ export default function HomePage() {
             </div>
             <div className="mx-auto mt-4 grid max-w-4xl gap-4 sm:grid-cols-3">
               {steps.slice(4).map(({ number, title, desc, icon: Icon }, i) => (
-                <ScrollReveal key={number} delay={i * 0.08} direction={i % 2 === 0 ? 'left' : 'right'}>
+                <ScrollReveal
+                  key={number}
+                  delay={i * 0.08}
+                  direction={i % 2 === 0 ? 'left' : 'right'}
+                >
                   <div className="rounded-xl border border-white/5 bg-white/[0.02] p-6 hover:border-white/10 transition-colors">
                     <div className="flex items-center justify-between">
                       <span
@@ -510,10 +562,15 @@ export default function HomePage() {
           <div className="mx-auto max-w-3xl">
             <ScrollReveal>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.25em]" style={{ color: ACCENT }}>
+                <p
+                  className="text-xs font-semibold uppercase tracking-[0.25em]"
+                  style={{ color: ACCENT }}
+                >
                   FAQ
                 </p>
-                <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight md:text-4xl">자주 묻는 질문</h2>
+                <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight md:text-4xl">
+                  자주 묻는 질문
+                </h2>
               </div>
             </ScrollReveal>
             <div className="mt-12">
@@ -536,9 +593,12 @@ export default function HomePage() {
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               className="mx-auto max-w-lg rounded-3xl bg-gradient-to-br from-emerald-500 to-teal-600 p-12 text-center text-black shadow-2xl shadow-emerald-500/20"
             >
-              <h2 className="font-heading text-3xl font-bold md:text-4xl">지금, 기획을 시작하세요</h2>
+              <h2 className="font-heading text-3xl font-bold md:text-4xl">
+                지금, 기획을 시작하세요
+              </h2>
               <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-black/70">
-                복잡한 기획 과정을 AI가 체계적으로 도와줍니다. 무료로 시작하고, 첫 프로젝트를 완성해보세요.
+                복잡한 기획 과정을 AI가 체계적으로 도와줍니다. 무료로 시작하고, 첫 프로젝트를
+                완성해보세요.
               </p>
               <div className="mt-8">
                 <Link
@@ -568,15 +628,27 @@ export default function HomePage() {
             <div className="flex gap-12 text-sm">
               <div>
                 <h4 className="font-bold mb-2">서비스</h4>
-                <p className="text-black/60 hover:text-black transition-colors cursor-pointer">브레인스토밍</p>
-                <p className="text-black/60 hover:text-black transition-colors cursor-pointer">제품 정의</p>
-                <p className="text-black/60 hover:text-black transition-colors cursor-pointer">브랜딩</p>
+                <p className="text-black/60 hover:text-black transition-colors cursor-pointer">
+                  브레인스토밍
+                </p>
+                <p className="text-black/60 hover:text-black transition-colors cursor-pointer">
+                  제품 정의
+                </p>
+                <p className="text-black/60 hover:text-black transition-colors cursor-pointer">
+                  브랜딩
+                </p>
               </div>
               <div>
                 <h4 className="font-bold mb-2">더보기</h4>
-                <p className="text-black/60 hover:text-black transition-colors cursor-pointer">가격</p>
-                <p className="text-black/60 hover:text-black transition-colors cursor-pointer">FAQ</p>
-                <p className="text-black/60 hover:text-black transition-colors cursor-pointer">문의</p>
+                <p className="text-black/60 hover:text-black transition-colors cursor-pointer">
+                  가격
+                </p>
+                <p className="text-black/60 hover:text-black transition-colors cursor-pointer">
+                  FAQ
+                </p>
+                <p className="text-black/60 hover:text-black transition-colors cursor-pointer">
+                  문의
+                </p>
               </div>
             </div>
           </div>
